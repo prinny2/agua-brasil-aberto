@@ -41,7 +41,7 @@ Bringing these different disciplines together has been one of the most rewarding
 
 Merry Christmas to everyone working on difficult problems and building things that others can examine, question and improve.
 
-Explore the atlas: https://prinny2.github.io/agua-brasil-aberto/
+Explore the atlas: https://resonanza.com.br/atlas/
 
 Code and documentation: https://github.com/prinny2/agua-brasil-aberto
 
@@ -87,7 +87,7 @@ Reunir essas áreas diferentes foi uma das partes mais gratificantes do meu trab
 
 Feliz Natal a todos que trabalham em problemas difíceis e constroem coisas que outras pessoas possam examinar, questionar e melhorar.
 
-Explorar o atlas: https://prinny2.github.io/agua-brasil-aberto/
+Explorar o atlas: https://resonanza.com.br/atlas/
 
 Código e documentação: https://github.com/prinny2/agua-brasil-aberto
 
