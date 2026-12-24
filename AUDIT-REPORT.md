@@ -4,6 +4,9 @@
 **Repository:** `prinny2/agua-brasil-aberto` (License: `AGPL-3.0-only` for code; `CC-BY-SA-4.0` for derived data, visuals, and studies)  
 **Author & Architect:** Vinicius Freire (Founder, ResonAnza)
 
+
+> **Audit Scope Note:** `scripts/audit_release.py` and `scripts/reproduce_summary.py` are automated pre-release hygiene and cross-total gates; they do not substitute for an independent third-party code security or scientific peer audit.
+
 ---
 
 ## 1. Automated Verification Summary

@@ -35,5 +35,5 @@ Every number in this repository separates **Observed**, **Extracted**, **Calcula
    - GRACE provides regional water-balance context only and **cannot validate** local 1 km aquifer models or site-level wells.
 
 6. **Northern Region / Para monitoring gap:**
-   - Public records show 3,313 SIAGAS wells and 102 ANP wells in Para, and SGB/CPRM documentation (RIGeo 503ede08, p. 30) records that a federal RIMAS station planned for Paragominas in 2012 was never installed.
+   - Public records show 3,313 SIAGAS wells and 102 ANP wells in Para, and SGB/CPRM documentation (RIGeo 503ede08, p. 30) records that a federal RIMAS station planned for Paragominas in 2012 has no public installation record in current SGB/CPRM RIMAS catalogs.
    - Public catalog scarcity highlights a monitoring gap; it does not by itself measure aquifer depletion or contamination.

@@ -11,7 +11,7 @@ Built and authored by **Vinicius Freire**, founder of **ResonAnza** (architectur
 ## Live Interactive Explorer & Figures
 
 - **Live Interactive Real Map & Explorer (EN / PT):** [https://prinny2.github.io/agua-brasil-aberto/](https://prinny2.github.io/agua-brasil-aberto/) — zoomable map of all 1,526 ANP x SIAGAS points + all 76 Barcarena public SIAGAS wells + Paragominas RIMAS gap + Urucuia GRACE footprint, with searchable tables across **26 states**, **44 basins**, and **131 Para municipalities**.
-- **Barcarena & Para Plain-Language Guide & Visual:** `data/regional/para-barcarena-water-plain-guide.md` and `figures/para-barcarena-groundwater-public-data.png` (76 Barcarena public SIAGAS wells: 20-252 m deep, mean pH 5.28, 51% without an aquifer label; Paragominas RIMAS planned 2012, never installed).
+- **Barcarena & Para Plain-Language Guide & Visual:** `data/regional/para-barcarena-water-plain-guide.md` and `figures/para-barcarena-groundwater-public-data.png` (76 Barcarena public SIAGAS wells: 20-252 m deep, mean pH 5.28, 51% without an aquifer label; Paragominas RIMAS planned 2012; no public installation record).
 - **Shareable National Screening Map:** `figures/brazil-onshore-water-screening-map.png`
 - **Multi-Basin Thermal & Hydrogeochemistry Figures:**
   - `figures/a01_bht_temperatura_profundidade.png` (1,858 BHT readings across 14 basins)
@@ -31,7 +31,7 @@ Built and authored by **Vinicius Freire**, founder of **ResonAnza** (architectur
 | 4 | **Basinal Fluid Line & PHREEQC Crossing (A03)** | **260** filtered samples (205 Reconcavo, 55 Potiguar). Reconcavo brines track the Davisson & Criss Basinal Fluid Line (**slope 0.971, intercept 131** vs. literature 0.967 / 140); calcite slightly supersaturated in Reconcavo (SI +0.37) and undersaturated in Potiguar. | Compatible with Na-Ca exchange, not proof of mechanism. Gypsum dissolution rejected as an isolated driver (opposite Ca-SO4 trends). |
 | 5 | **Potiguar Acu 3D Aquifer Model x Documented Casing** | **22,232-point** Acu aquifer model under spatially blocked cross-validation (**451** wells): **24 m** median error within <= 10 km (IC95 18-34 m), 55-70 m at 15-30 km, ~180 m beyond 30 km, 90% intervals covering **88.5% (399/451)**; crossed with **447** wells having documented casing (**67** below Acu top). | Accuracy degrades sharply with distance from control wells. Weak southern Apodi margin (base overpredicted ~84 m on 6 of 7 test wells) is explicitly flagged; faults not modeled. |
 | 6 | **GRACE / G3P Satellite Gravity x ANA Aquifers** | Independent recalculation from NASA GSFC, COST-G, and GFZ G3P over **Urucuia** (**-36 +/- 16 km3**, 2002-2023, concentrated in a 2012-2017 step) and **Sao Francisco** (**-7.5 +/- 3.3 km3/yr**). | Spatial resolution is ~300 km (minimum useful area ~63,000 km2). Regional mass-balance context only; cannot validate 1 km local aquifer grids. |
-| 7 | **Northern Region / Para Public Monitoring Gap** | **3,313** SIAGAS water wells and **102** ANP wells indexed in Para, cross-checked against public SGB/CPRM RIMAS records: a federal monitoring station planned for **Paragominas (PA)** in 2012 (RIGeo 503ede08, p. 30) was never installed (nearest active stations ~203-205 km away). | Public catalog coverage does not replace direct piezometric monitoring or local hydrogeological fieldwork. |
+| 7 | **Northern Region / Para Public Monitoring Gap** | **3,313** SIAGAS water wells and **102** ANP wells indexed in Para, cross-checked against public SGB/CPRM RIMAS records: a federal monitoring station planned for **Paragominas (PA)** in 2012 (RIGeo 503ede08, p. 30) has no public installation record in current SGB/CPRM RIMAS catalogs (nearest active stations ~203-205 km away). | Public catalog coverage does not replace direct piezometric monitoring or local hydrogeological fieldwork. |
 
 ---
 
@@ -111,3 +111,5 @@ Este repositorio abre publicamente os estudos auditados, as bases derivadas por 
 - **Source code (`models/`, `scripts/`, `tests/`):** GNU Affero General Public License v3.0 (`AGPL-3.0-only`). See [LICENSE-CODE](LICENSE-CODE).
 - **Derived datasets, figures, and studies (`data/`, `figures/`, `docs/`):** Creative Commons Attribution-ShareAlike 4.0 International (`CC-BY-SA-4.0`). See [LICENSE-DATA](LICENSE-DATA).
 - **Citation:** See [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) (ready for GitHub-to-Zenodo DOI minting on tag `v1.0.0`).
+
+> **Upstream Data Licensing Note:** CC BY-SA 4.0 applies to ResonAnza derived syntheses, studies, and curated tables. Raw upstream agency records (ANP, SGB/CPRM, ANA, ANEEL, INMET) and NASA/GFZ GRACE grids remain subject to their respective public-agency terms; no raw third-party PDF archives are redistributed here.

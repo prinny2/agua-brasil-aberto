@@ -7,6 +7,6 @@
   "grace_spatial_resolution_km": 300,
   "para_siagas_water_wells": 3313,
   "para_anp_wells": 102,
-  "para_rimas_gap_note": "SGB/CPRM planned a RIMAS groundwater monitoring station in Paragominas (PA) in 2012 (RIGeo 503ede08, p. 30); never installed. Nearest active stations are Inhangapi (~203 km) and Jacunda (~205 km).",
+  "para_rimas_gap_note": "SGB/CPRM planned a RIMAS groundwater monitoring station in Paragominas (PA) in 2012 (RIGeo 503ede08, p. 30); no public installation record. Nearest active stations are Inhangapi (~203 km) and Jacunda (~205 km).",
   "explicit_limit": "GRACE (~300 km resolution) provides regional mass-balance context only and cannot validate 1 km local aquifer grids."
 }

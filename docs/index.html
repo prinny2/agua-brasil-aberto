@@ -149,7 +149,7 @@
   <section class="stage-strip">
     <div class="kpi"><div class="val">52,701</div><div class="lbl" data-en="Historical ANP PDFs in research inventory" data-pt="PDFs históricos da ANP no inventário">Historical ANP PDFs in research inventory</div><span class="ep">Inventory</span></div>
     <div class="kpi"><div class="val">8,099</div><div class="lbl" data-en="PDFs with extracted structured data (17,856 water rows)" data-pt="PDFs com dado estruturado extraído (17.856 linhas de água)">PDFs with extracted structured data (17,856 water rows)</div><span class="ep">Extracted</span></div>
-    <div class="kpi"><div class="val">377 / 729</div><div class="lbl" data-en="OCR vision review accepted (360 meq-proven; 352 queued)" data-pt="Revisão OCR aceita (360 provados em meq/L; 352 na fila)">OCR vision review accepted (360 meq-proven; 352 queued)</div><span class="ep calc">Audited</span></div>
+    <div class="kpi"><div class="val">377 / 729</div><div class="lbl" data-en="OCR vision review accepted (360 corroborated by stoichiometric checks; 352 queued)" data-pt="Revisão OCR aceita (360 corroborados por verificações estequiométricas; 352 na fila)">OCR vision review accepted (360 corroborated by stoichiometric checks; 352 queued)</div><span class="ep calc">Audited</span></div>
     <div class="kpi"><div class="val">1,526</div><div class="lbl" data-en="Released ANP x SIAGAS records (1,303 <=1km + 223 ceded)" data-pt="Registros ANP × SIAGAS liberados (1.303 <=1km + 223 cedidos)">Released ANP x SIAGAS records (1,303 <=1km + 223 ceded)</div><span class="ep est">Estimated Screening</span></div>
     <div class="kpi"><div class="val">451</div><div class="lbl" data-en="Wells in Potiguar Acu 3D spatial CV (24 m <=10 km)" data-pt="Poços na validação cruzada do Açu (24 m até 10 km)">Wells in Potiguar Acu 3D spatial CV (24 m <=10 km)</div><span class="ep calc">Spatial CV</span></div>
     <div class="kpi"><div class="val">44 / 26</div><div class="lbl" data-en="Basins &amp; states summarized (+ 131 Para municipalities)" data-pt="Bacias e estados resumidos (+ 131 municípios do Pará)">Basins &amp; states summarized (+ 131 Para municipalities)</div><span class="ep">Public Registers</span></div>
@@ -215,7 +215,7 @@
         <h3>2. Barcarena &amp; Para Monitoring Gaps</h3>
         <span class="ep">Observed Public Register</span>
         <p><b>Built:</b> Municipal SIAGAS audit across 131 Para cities (3,313 wells) and all 76 public Barcarena wells (20-252 m, mean pH 5.28, TDS 103.4 mg/L) cross-checked against SGB/RIMAS.</p>
-        <p><b>Demonstrates:</b> 51% of Barcarena's public wells (39/76) have no aquifer label; SGB's 2012 planned RIMAS station in Paragominas (RIGeo 503ede08, p. 30) was never installed.</p>
+        <p><b>Demonstrates:</b> 51% of Barcarena's public wells (39/76) have no aquifer label; SGB's 2012 planned RIMAS station in Paragominas (RIGeo 503ede08, p. 30) has no public installation record in current SGB/CPRM RIMAS catalogs.</p>
         <p><a href="barcarena.html">Barcarena Regional Page &rarr;</a> · <a href="engineering.html#eng-2">Engineering Case Study 2 &rarr;</a></p>
       </div>
       <div class="unc"><b>Uncertain:</b> Public documentation gaps do not prove contamination or drawdown; deep stratigraphy below ~180 m remains debated in public literature.</div>
@@ -237,7 +237,7 @@
         <h3>4. Historical Documents &amp; OCR Verification</h3>
         <span class="ep calc">Extracted + Code-Audited</span>
         <p><b>Built:</b> Deterministic parsers + vision review pipeline across 52,701 inventoried ANP PDFs, indexing 8,099 PDFs with structured values and auditing 729 suspicious OCR digits.</p>
-        <p><b>Demonstrates:</b> 377 automated vision decisions accepted (360 independently proven by printed meq/L stoichiometry; 352 hard cases queued for human review) with full file/page provenance for scanned sheets.</p>
+        <p><b>Demonstrates:</b> 377 automated vision decisions accepted (360 corroborated by printed stoichiometric checks; 352 hard cases queued for human review) with full file/page provenance for scanned sheets.</p>
       </div>
       <p><a href="engineering.html#eng-4">Engineering Case Study 4 (OCR + Benchmark) &rarr;</a></p>
       <div class="unc"><b>Uncertain:</b> Not all 52,701 PDFs are fully extracted; 352 ambiguous OCR pages remain explicitly queued rather than silently auto-filled.</div>
@@ -304,7 +304,7 @@
   <div class="vis-card">
     <img src="../figures/para-barcarena-groundwater-public-data.png" alt="Para and Barcarena real SIAGAS groundwater wells">
     <div class="vis-cap">
-      <div class="cap-ok"><b>What this shows (Barcarena &amp; Para):</b> All 76 public SIAGAS wells in Barcarena (20-252 m deep, mean pH 5.28, fresh mean TDS 103.4 mg/L) and the top 10 Para municipalities (3,313 total). 51% of Barcarena wells lack an aquifer label; Paragominas's 2012 RIMAS station was never installed.</div>
+      <div class="cap-ok"><b>What this shows (Barcarena &amp; Para):</b> All 76 public SIAGAS wells in Barcarena (20-252 m deep, mean pH 5.28, fresh mean TDS 103.4 mg/L) and the top 10 Para municipalities (3,313 total). 51% of Barcarena wells lack an aquifer label; Paragominas's 2012 RIMAS station has no public installation record in current SGB/CPRM RIMAS catalogs.</div>
       <div class="cap-no"><b>What it does NOT prove:</b> Proves a public baseline and monitoring gap, not contamination or drawdown by any specific operator.</div>
     </div>
   </div>
@@ -476,7 +476,7 @@ function rebuildLayers() {
       radius: 9, color: '#fbbf24', weight: 2, fillColor: '#f87171', fillOpacity: 0.55
     }).bindPopup(
       `<b>Paragominas (PA) — Federal RIMAS Gap</b><br>` +
-      `SGB/CPRM planned a RIMAS groundwater station in 2012 (RIGeo 503ede08, p. 30). Never installed.<br>` +
+      `SGB/CPRM planned a RIMAS groundwater station in 2012 (RIGeo 503ede08, p. 30). No public installation record in current SGB/CPRM RIMAS/WFS catalogs.<br>` +
       `110 public SIAGAS wells in municipality. <a href="barcarena.html">Para Study</a>`
     ).addTo(regionalGroup);
 

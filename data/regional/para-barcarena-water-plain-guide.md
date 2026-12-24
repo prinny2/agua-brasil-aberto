@@ -15,7 +15,7 @@ This guide translates official Brazilian public groundwater records (SGB/CPRM SI
    - Average measured **pH is 5.28** across all 76 wells (most sit naturally below pH 6.0, typical of Amazonian sandy aquifers).
    - Average conductivity is **159.1 uS/cm** (mean TDS **103.4 mg/L**, across 54 wells with salinity records) — very fresh, low-salt water.
 4. **Federal real-time monitoring has a major gap.**
-   - SGB/CPRM's public documentation (**RIGeo 503ede08, p. 30**) records that a federal **RIMAS** groundwater monitoring station was planned for **Paragominas (PA)** in **2012**, but was never installed. Nearest active federal stations sit over **200 km away** (Inhangapi ~203 km, Jacunda ~205 km).
+   - SGB/CPRM's public documentation (**RIGeo 503ede08, p. 30**) records that a federal **RIMAS** groundwater monitoring station was planned for **Paragominas (PA)** in **2012**, but has no public installation record in current SGB/CPRM RIMAS catalogs. Nearest active federal stations sit over **200 km away** (Inhangapi ~203 km, Jacunda ~205 km).
 
 ### What This Does NOT Prove
 Missing aquifer labels and missing federal monitoring stations prove a **data and monitoring gap**, not contamination or aquifer depletion. Knowing whether water levels or water quality are changing at a specific site requires continuous local well monitoring and open lab testing.
@@ -33,7 +33,7 @@ Missing aquifer labels and missing federal monitoring stations prove a **data an
    - O **pH medio medido e 5,28** nos 76 pocos (a maioria abaixo de 6,0, padrao natural de aquiferos arenosos amazonicos).
    - A condutividade media e **159,1 uS/cm** (STD medio **103,4 mg/L** em 54 pocos) — agua doce de baixa mineralizacao.
 4. **Ha uma lacuna antiga na rede federal de monitoramento.**
-   - Documento publico do proprio SGB/CPRM (**RIGeo 503ede08, p. 30**) registra que uma estacao federal **RIMAS** foi prevista para **Paragominas (PA)** em **2012**, mas nunca foi instalada. As estacoes ativas mais proximas ficam a mais de **200 km** (Inhangapi ~203 km e Jacunda ~205 km).
+   - Documento publico do proprio SGB/CPRM (**RIGeo 503ede08, p. 30**) registra que uma estacao federal **RIMAS** foi prevista para **Paragominas (PA)** em **2012**, mas não possui registro público de instalação nos catálogos atuais do SGB/CPRM. As estacoes ativas mais proximas ficam a mais de **200 km** (Inhangapi ~203 km e Jacunda ~205 km).
 
 ### O Que Isso NAO Prova
 Falta de nome de aquifero no cadastro e falta de estacao federal provam **lacuna de monitoramento e de registro**, nao contaminacao nem rebaixamento confirmado. Saber o que muda no nivel ou na qualidade da agua em um ponto especifico exige medicao continua em poco e analise de laboratorio aberta.

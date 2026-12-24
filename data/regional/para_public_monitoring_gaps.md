@@ -10,7 +10,7 @@ This note summarizes strictly **public** agency records (SGB/CPRM SIAGAS, SGB/RI
 
 ## Public RIMAS Federal Monitoring Gap
 
-- According to SGB/CPRM's public technical archive (**RIGeo `503ede08`, p. 30**), a federal **RIMAS** (Rede Integrada de Monitoramento das Aguas Subterraneas) monitoring station was planned for **Paragominas (PA)** in **2012**, but was never installed.
+- According to SGB/CPRM's public technical archive (**RIGeo `503ede08`, p. 30**), a federal **RIMAS** (Rede Integrada de Monitoramento das Aguas Subterraneas) monitoring station was planned for **Paragominas (PA)** in **2012**, but has no public installation record in current SGB/CPRM RIMAS catalogs.
 - The nearest active RIMAS monitoring stations sit roughly **203 km** (Inhangapi) and **205 km** (Jacunda) away.
 - In coastal/estuarine areas of northeastern Para (such as Barcarena), stratigraphic attribution below ~180 m remains debated in public geological literature (Pirabas vs. lower Barreiras vs. Marajo Formation), underscoring why direct piezometric monitoring and open stratigraphic logging are essential.
 
