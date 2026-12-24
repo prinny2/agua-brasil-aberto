@@ -34,6 +34,7 @@ Links to the interactive Atlas, Engineering Case Studies, Portfolio, and GitHub 
 ### First Comment (English)
 Explore the Science (Interactive Atlas & Map): https://prinny2.github.io/agua-brasil-aberto/
 Explore the Engineering (Architecture & 9 Case Studies): https://prinny2.github.io/agua-brasil-aberto/docs/engineering.html
+For Technology Recruiters (90-Second Capability Index): https://prinny2.github.io/agua-brasil-aberto/docs/recruiters.html
 Barcarena & Para Regional Page: https://prinny2.github.io/agua-brasil-aberto/docs/barcarena.html
 Potiguar & Acu Regional Page: https://prinny2.github.io/agua-brasil-aberto/docs/potiguar.html
 GitHub Repository (AGPL-3.0 / CC BY-SA 4.0): https://github.com/prinny2/agua-brasil-aberto
@@ -68,6 +69,7 @@ Links do Atlas interativo, Casos de Engenharia, Portfólio e GitHub no primeiro 
 ### Primeiro Comentário (Português)
 Explorar a Ciência (Atlas & Mapa Interativo): https://prinny2.github.io/agua-brasil-aberto/
 Explorar a Engenharia (Arquitetura & 9 Casos de Estudo): https://prinny2.github.io/agua-brasil-aberto/docs/engineering.html
+Para Recrutadores & CTOs (Índice de Capacidades 90s): https://prinny2.github.io/agua-brasil-aberto/docs/recruiters.html
 Página Regional Barcarena & Pará: https://prinny2.github.io/agua-brasil-aberto/docs/barcarena.html
 Página Regional Potiguar & Açu: https://prinny2.github.io/agua-brasil-aberto/docs/potiguar.html
 Repositório GitHub (AGPL-3.0 / CC BY-SA 4.0): https://github.com/prinny2/agua-brasil-aberto
