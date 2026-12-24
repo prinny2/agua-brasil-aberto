@@ -1,7 +1,6 @@
 # LinkedIn Posts — Brazil Open Subsurface Water Atlas (24/12/2026)
 
-Two standalone posts (English and Portugues): no direct recruiter pitch, clean headline scope without metric overload, zero emojis, zero em-dashes.
-Attach the 3 figures from `figures/`:
+Attach the 3 images from `figures/` in this exact order:
 1. `figures/brazil-onshore-water-screening-map.png`
 2. `figures/para-barcarena-groundwater-public-data.png`
 3. `figures/engineering-architecture-and-benchmarks.png`
@@ -17,25 +16,28 @@ Over the past few months, through my work at ResonAnza, I have been exploring ho
 Today, I am sharing part of that work through the Brazil Open Subsurface Water Atlas, a bilingual, publicly accessible research project focused on Brazilian groundwater.
 
 The project brings together:
-- An inventory of 52,701 historical documents from Brazil's oil regulator (ANP).
-- Integrated spatial screening across more than 188,000 oil and water wells (with explicit limits: proximity is triage, not proof of contamination).
-- A three-dimensional reconstruction of the Acu Aquifer using 451 wells under spatially blocked cross-validation.
-- Regional studies covering Barcarena, Para and the Potiguar Basin.
-- Applications of satellite gravimetry (GRACE), hydrochemistry and thermal geophysics.
+- An inventory of 52,701 historical documents from Brazil's oil regulator (ANP), including 8,099 PDFs indexed with extracted technical data.
+- Integrated spatial screening across 31,363 oil wells and 157,282 groundwater wells, covering 26 states and 44 sedimentary basins. Spatial proximity is used as a screening criterion, not as evidence of contamination.
+- A three-dimensional reconstruction of the Açu Aquifer using 451 wells, evaluated through spatially blocked cross-validation, with a median aquifer-top prediction error of 24 metres within 10 km of control wells and increasing uncertainty with distance.
+- Regional studies covering Barcarena, Pará, and the Potiguar Basin.
+- Applications of satellite gravimetry (GRACE), hydrochemical validation and thermal geophysics.
 
 I designed the atlas around two complementary paths:
-- Explore the Science: the research questions, evidence, physical models and their limitations.
-- Explore the Engineering: the architecture, data pipelines, document extraction, algorithms, hybrid cloud infrastructure and validation methods developed throughout this work.
+- Explore the Science: the research questions, evidence, physical models, results and their limitations.
+- Explore the Engineering: the software architecture, data pipelines, historical document extraction, hybrid macOS and Azure infrastructure, scientific computing and automated validation methods I developed throughout this work.
 
-The atlas also documents negative results, unsuccessful experiments and unresolved questions. Unfiled prototypes, private commercial files and the proprietary Orquestra engine remain private.
+The atlas also documents negative results, unsuccessful experiments and unresolved questions. The publicly released research is kept separate from ResonAnza's proprietary technology and confidential work.
 
-There is still much to investigate. My goal is to help researchers, engineers, companies and public institutions make better use of the evidence Brazil already holds about its own territory.
+There is still much to investigate. My goal is to help researchers, engineers, companies and public institutions make better use of the knowledge Brazil already holds about its own territory.
 
-Merry Christmas to everyone working on hard problems.
+Bringing these different disciplines together has been one of the most rewarding parts of my work this year, and I am genuinely happy to finally share some of it.
 
-Atlas (Science & Engineering): https://prinny2.github.io/agua-brasil-aberto/
-Code & documentation: https://github.com/prinny2/agua-brasil-aberto
+Merry Christmas to everyone working on difficult problems and building things that others can examine, question and improve.
+
+Explore the atlas: https://prinny2.github.io/agua-brasil-aberto/
+Code and documentation: https://github.com/prinny2/agua-brasil-aberto
 ResonAnza: https://resonanza.com.br
+Personal portfolio: https://prinny2.github.io/
 
 #OpenScience #DataEngineering #Hydrogeology #Python #ScientificComputing #ResonAnza
 
@@ -50,24 +52,27 @@ Nos últimos meses, trabalhando na ResonAnza, comecei a investigar como conectar
 Hoje, compartilho parte desse trabalho com o lançamento do Água Brasil Aberto (Brazil Open Subsurface Water Atlas), um atlas público e bilíngue dedicado às águas subterrâneas brasileiras.
 
 O projeto reúne:
-- 52.701 documentos históricos da ANP inventariados.
-- Cruzamento espacial de triagem com mais de 188 mil poços de petróleo e água (proximidade é triagem, não prova de contaminação).
-- Reconstrução tridimensional do Aquífero Açu a partir de 451 poços em validação cruzada espacial.
+- 52.701 documentos históricos da ANP inventariados, incluindo 8.099 PDFs indexados com dados técnicos extraídos.
+- Cruzamento espacial de triagem entre 31.363 poços de petróleo e 157.282 poços de água, cobrindo 26 estados e 44 bacias sedimentares. Proximidade espacial é critério de triagem, não prova de contaminação.
+- Reconstrução tridimensional do Aquífero Açu com 451 poços em validação cruzada espacial, com erro mediano de 24 m no topo a até 10 km de poços de controle e incerteza crescente com a distância.
 - Estudos regionais sobre Barcarena, Pará e a Bacia Potiguar.
-- Aplicações de gravimetria por satélite (GRACE), hidroquímica e geofísica térmica.
+- Aplicações de gravimetria por satélite (GRACE), validação hidroquímica e geofísica térmica.
 
 Organizei o atlas em dois caminhos complementares:
-- Explorar a Ciência: os problemas, as evidências, os modelos físicos e suas limitações.
-- Explorar a Engenharia: a arquitetura, os pipelines de dados, a extração documental, os algoritmos, a infraestrutura em nuvem e os métodos de validação desenvolvidos ao longo desse trabalho.
+- Explorar a Ciência: as perguntas de pesquisa, evidências, modelos físicos, resultados e suas limitações.
+- Explorar a Engenharia: a arquitetura de software, os pipelines de dados, a extração documental histórica, a infraestrutura híbrida em macOS e Azure, a computação científica e os métodos de validação automatizada que desenvolvi ao longo desse trabalho.
 
-Também compartilho resultados negativos, experimentos que não funcionaram e questões que permanecem em aberto. O motor proprietário Orquestra, protótipos sem depósito e arquivos comerciais permanecem privados.
+O atlas também documenta resultados negativos, experimentos que não funcionaram e questões em aberto. A pesquisa publicada é mantida separada da tecnologia proprietária e do trabalho confidencial da ResonAnza.
 
-Ainda há muito a investigar. Minha intenção é contribuir para que pesquisadores, engenheiros, empresas e instituições possam aproveitar melhor o conhecimento que o Brasil já possui sobre seu próprio território.
+Ainda há muito a investigar. Minha intenção é contribuir para que pesquisadores, engenheiros, empresas e instituições aproveitem melhor o conhecimento que o Brasil já possui sobre seu próprio território.
 
-Feliz Natal!
+Unir essas diferentes disciplinas tem sido uma das partes mais gratificantes do meu trabalho neste ano, e fico genuinamente feliz em finalmente compartilhar parte disso.
 
-Atlas (Ciência & Engenharia): https://prinny2.github.io/agua-brasil-aberto/
+Feliz Natal a todos que trabalham em problemas difíceis e constroem algo que outros podem examinar, questionar e melhorar.
+
+Explorar o atlas: https://prinny2.github.io/agua-brasil-aberto/
 Código e documentação: https://github.com/prinny2/agua-brasil-aberto
 ResonAnza: https://resonanza.com.br
+Portfólio pessoal: https://prinny2.github.io/
 
 #CienciaAberta #EngenhariaDeDados #Hidrogeologia #Python #ComputacaoCientifica #ResonAnza
