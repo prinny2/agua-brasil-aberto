@@ -3,7 +3,7 @@
 
 Strictly allowlisted public data only:
 - Zero private credentials, zero raw ANP PDF archive egress, zero proprietary Orquestra engine.
-- Serves the bilingual Map-First Atlas (docs/index.html, docs/engineering.html, docs/recruiters.html,
+- Serves the bilingual Map-First Atlas (docs/index.html, docs/engineering.html,
   docs/barcarena.html, docs/potiguar.html, data/*, figures/*).
 - Exposes /health and /api/status JSON for Azure liveness/readiness probes.
 """
