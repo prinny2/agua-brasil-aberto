@@ -1,0 +1,76 @@
+{
+  "id": "A03",
+  "pergunta": "As águas de formação de Recôncavo e Potiguar são compatíveis com mistura conservativa binária indexada por Cl, ou há padrões compatíveis com reação? Quais mecanismos podem ser distinguidos sem Br e isótopos?",
+  "hipotese_principal": "H0: cada um dos seis íons é linear em Cl para mistura binária de dois membros extremos.",
+  "hipoteses_concorrentes": [
+    "troca catiônica: déficit de Na e excesso de Ca contra referência marinha Na/Cl=0,86 molar, avaliados como tendência Ca-excesso versus Na-déficit",
+    "halita: Na/Cl molar próximo de 1",
+    "gipsita/anidrita: covariação molar de Ca e SO4",
+    "dolomitização: Ca em excesso acompanhado de Mg em déficit"
+  ],
+  "equacoes": {
+    "mistura": "C_i = a_i + b_i * Cl; alternativa exploratória de reação: polinômio quadrático em Cl com regularização Ridge",
+    "balanco": "100*(Σ cátions_meq/L - Σ ânions_meq/L)/(Σ cátions_meq/L + Σ ânions_meq/L)",
+    "razoes": "Na/Cl molar; (Ca+Mg)_meq/(HCO3+SO4)_meq",
+    "davisson_criss": "Na_deficit=[0,86*Cl_molar-Na_molar]*1000; Ca_excess=2*(Ca_molar-0,0191*Cl_molar)*1000 meq/L"
+  },
+  "unidades": {
+    "entrada": "mg/L (assumida do schema da base)",
+    "composicoes_modeladas": "mmol/L",
+    "razoes_e_balanco": "adimensionais",
+    "desvios_Davisson_Criss": "meq/L",
+    "saturacao": "SI log10"
+  },
+  "dados": {
+    "entradas": [
+      {
+        "arquivo": "~/Orquestra/registro/hidroquimica/base.jsonl",
+        "sha256": "df44cfc3700cf8baa2cc39e49a28311fae2b9bd72385ac47dfd39dc14f0cffdc"
+      }
+    ],
+    "esquema_inspecionado": [
+      "na",
+      "ca",
+      "mg",
+      "cl",
+      "so4",
+      "hco3",
+      "na_calculado",
+      "bacia",
+      "veredito",
+      "fluido",
+      "topo_m",
+      "base_m"
+    ]
+  },
+  "filtros_pre_resultado": [
+    "somente bacias reconcavo e potiguar",
+    "Na, Ca, Mg, Cl, SO4 e HCO3 presentes e positivos",
+    "na_calculado deve ser falso",
+    "balanço de carga recalculado dos seis íons com |erro| <= 5%",
+    "excluir veredito contaminada e menções a lama, fluido de amortecimento/completação, filtrado de lama ou contaminação"
+  ],
+  "criterio_falsificacao_pre_resultado": "H0 é incompatível com dados se, em ao menos uma bacia e para ao menos um íon, modelo quadrático tiver RMSE OOF 5-fold menor que o linear por pelo menos 20% e o intervalo de resíduos lineares excluir zero como padrão sistemático ao longo de Cl. Mesmo se H0 não for falsificada, isso não prova mistura binária nem exclui reação linearmente confundida.",
+  "baseline": "Regressão linear simples do íon em Cl, validação cruzada 5-fold com embaralhamento determinístico; comparar RMSE e R² OOF com Ridge quadrático.",
+  "resultados": {"arquivo": "resultados/resumo.json", "n_filtradas": 260, "reconcavo": 205, "potiguar": 55, "H0_falsificada_pelo_criterio_pre_registrado": false, "si_falhas": 11, "observacao": "Resultados por amostra em resultados/si_fases.json e dados filtrados em resultados/amostras_filtradas.csv."},
+  "limitacoes": [
+    "pH=7 assumido no PHREEQC quando não existe medida",
+    "alcalinidade aproximada por HCO3; CO3 e complexantes ausentes",
+    "densidade convertida como 1 kg/L",
+    "sem Br, isótopos estáveis, Sr, gases dissolvidos nem amostragem repetida",
+    "modelo de curvatura não identifica espécie de reação",
+    "OCR e incerteza analítica dos registros não quantificados",
+    "Na/Cl≈1 não distingue halita de mistura ou outras fontes sem Br/Cl",
+    "SI dependente de temperatura e composição incompleta"
+  ],
+  "rotulos": {
+    "concentracoes": "extraído",
+    "balanco_e_indices": "calculado",
+    "temperatura_por_profundidade": "estimado",
+    "mecanismos": "inferido com cautela"
+  },
+  "referencias": [
+    "Davisson, M. L. & Criss, R. E. (1996). Na-Ca-Cl relations in basinal fluids. Geochimica et Cosmochimica Acta 60(15), 2743-2752. https://doi.org/10.1016/0016-7037(96)00143-3",
+    "Parkhurst, D. L. & Appelo, C. A. J. (2013). Description of input and examples for PHREEQC version 3. USGS Techniques and Methods 6-A43. https://pubs.usgs.gov/tm/06/a43/"
+  ]
+}

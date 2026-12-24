@@ -1,0 +1,12 @@
+{
+  "urucuia_groundwater_change_2002_2023_km3": -36,
+  "urucuia_uncertainty_km3": 16,
+  "urucuia_step_period": "2012-2017",
+  "sao_francisco_trend_km3_per_yr": -7.5,
+  "sao_francisco_uncertainty_km3_per_yr": 3.3,
+  "grace_spatial_resolution_km": 300,
+  "para_siagas_water_wells": 3313,
+  "para_anp_wells": 102,
+  "para_rimas_gap_note": "SGB/CPRM planned a RIMAS groundwater monitoring station in Paragominas (PA) in 2012 (RIGeo 503ede08, p. 30); never installed. Nearest active stations are Inhangapi (~203 km) and Jacunda (~205 km).",
+  "explicit_limit": "GRACE (~300 km resolution) provides regional mass-balance context only and cannot validate 1 km local aquifer grids."
+}

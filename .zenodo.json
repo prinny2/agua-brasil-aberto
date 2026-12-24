@@ -1,0 +1,24 @@
+{
+  "title": "Agua Brasil Aberto: Audited Public-Register Cross-Matches and Hydrogeological Modeling for Brazil's Onshore Basins",
+  "upload_type": "dataset",
+  "description": "Audited public-register cross-matches, hydrogeological models, legacy well-document audits, and reproducible Python scripts covering Brazil's onshore sedimentary basins and groundwater systems (ANP, SGB/SIAGAS, SGB/RIMAS, ANA/SNIRH, NASA GSFC / COST-G / GFZ G3P GRACE). Includes explicit scientific limits and privacy/IP audit scripts.",
+  "creators": [
+    {
+      "name": "Freire, Vinicius",
+      "affiliation": "ResonAnza"
+    }
+  ],
+  "license": "cc-by-sa-4.0",
+  "keywords": [
+    "groundwater",
+    "hydrogeology",
+    "Brazil",
+    "ANP",
+    "SIAGAS",
+    "GRACE",
+    "hydrochemistry",
+    "open science",
+    "geoscience"
+  ],
+  "access_right": "open"
+}

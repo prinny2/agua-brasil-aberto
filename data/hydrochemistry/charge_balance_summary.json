@@ -1,0 +1,7 @@
+{
+  "legacy_reports_passing_5pct_charge_balance": 485,
+  "reports_closing_within_0_1pct_calculated_na_flag": 234,
+  "formation_water_candidates_under_geological_review": 114,
+  "docintel_verified_by_meq_balance": 360,
+  "explicit_limit": "Closed ion charge balance <=0.1% strongly indicates sodium calculated by difference rather than measured. High K/Na (>0.10 meq) flags potential KCl mud contamination. TDS = 0.65 * EC underestimates brines >150 g/L."
+}

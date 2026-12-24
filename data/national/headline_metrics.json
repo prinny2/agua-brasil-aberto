@@ -1,0 +1,64 @@
+{
+  "generated_date": "2026-12-24",
+  "sources": [
+    "ANP (Agencia Nacional do Petroleo, Gas Natural e Biocombustiveis) public well register & technical files",
+    "SGB/CPRM SIAGAS (Sistema de Informacoes de Aguas Subterraneas)",
+    "NASA GSFC / COST-G / GFZ G3P GRACE & GRACE-FO satellite gravity datasets",
+    "ANA / SNIRH aquifer contours and SGB RIMAS public monitoring metadata"
+  ],
+  "national_registers": {
+    "anp_oil_wells_total": 31363,
+    "siagas_water_wells_total": 157282,
+    "indexed_source_files": 71679,
+    "indexed_pdfs_with_extracted_data": 8099,
+    "indexed_well_profiles": 8134,
+    "extracted_water_analysis_rows": 17856,
+    "onshore_basins_with_profiles": 22
+  },
+  "proximity_screening_1km": {
+    "total_records_exported": 1526,
+    "abandoned_within_1km_freshwater": 1010,
+    "injection_or_disposal_within_1km_freshwater": 293,
+    "abandoned_or_injection_within_1km_total": 1303,
+    "ceded_for_water_extraction": 223,
+    "states_with_abandoned_or_injection_within_1km": 19,
+    "strict_filter_reference_count": 830,
+    "explicit_limit": "Proximity is spatial screening only, not proof of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and field water sampling."
+  },
+  "potiguar_acu_model": {
+    "grid_points": 22232,
+    "validation_method": "spatially_blocked_cross_validation",
+    "validation_wells": 451,
+    "median_error_within_10km_m": 24,
+    "median_error_within_10km_ci95_m": [
+      18,
+      34
+    ],
+    "median_error_15_to_30km_m": "55-70",
+    "median_error_beyond_30km_m": 180,
+    "interval_90pct_observed_coverage_pct": 88.5,
+    "interval_90pct_covered_wells": "399/451",
+    "documented_casing_wells_audited": 447,
+    "documented_casing_below_acu_top": 67,
+    "known_weak_zones": "Southern Apodi margin (base overpredicted ~84 m on 6 of 7 test wells); no validation wells beyond 30 km; fault offsets not explicitly modeled."
+  },
+  "hydrochemistry_audit": {
+    "legacy_reports_passing_5pct_charge_balance": 485,
+    "reports_closing_within_0_1pct_calculated_na_flag": 234,
+    "formation_water_candidates_under_geological_review": 114,
+    "docintel_verified_by_meq_balance": 360,
+    "explicit_limit": "Closed ion charge balance <=0.1% strongly indicates sodium calculated by difference rather than measured. High K/Na (>0.10 meq) flags potential KCl mud contamination. TDS = 0.65 * EC underestimates brines >150 g/L."
+  },
+  "regional_grace_and_north": {
+    "urucuia_groundwater_change_2002_2023_km3": -36,
+    "urucuia_uncertainty_km3": 16,
+    "urucuia_step_period": "2012-2017",
+    "sao_francisco_trend_km3_per_yr": -7.5,
+    "sao_francisco_uncertainty_km3_per_yr": 3.3,
+    "grace_spatial_resolution_km": 300,
+    "para_siagas_water_wells": 3313,
+    "para_anp_wells": 102,
+    "para_rimas_gap_note": "SGB/CPRM planned a RIMAS groundwater monitoring station in Paragominas (PA) in 2012 (RIGeo 503ede08, p. 30); never installed. Nearest active stations are Inhangapi (~203 km) and Jacunda (~205 km).",
+    "explicit_limit": "GRACE (~300 km resolution) provides regional mass-balance context only and cannot validate 1 km local aquifer grids."
+  }
+}

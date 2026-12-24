@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agua Brasil Aberto — ResonAnza Open Subsurface & Groundwater Evidence</title>
+<style>
+  :root {
+    --bg: #04140f; --panel: #082018; --border: #163b2d;
+    --text: #eef5f0; --muted: #8fb3a2; --emerald: #3ddc9b;
+    --gold: #fbbf24; --coral: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+  h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--emerald);
+  }
+  .badge.gold { color: var(--gold); border-color: rgba(251,191,36,0.45); }
+  .grid-kpi {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px; margin: 20px 0 24px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi .val { font-size: 24px; font-weight: 700; color: var(--emerald); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .limit-box {
+    background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.5);
+    border-radius: 10px; padding: 14px 18px; margin: 20px 0 28px; font-size: 14px;
+  }
+  .limit-box strong { color: var(--gold); }
+  .map-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; margin-bottom: 28px;
+  }
+  .map-card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0;
+  }
+  input[type=search], select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 14px;
+  }
+  button {
+    background: var(--panel); color: var(--emerald); border: 1px solid var(--emerald);
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--emerald); color: #04140f; }
+  table {
+    width: 100%; border-collapse: collapse; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13.5px;
+  }
+  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; font-weight: 600; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; background: #061812; }
+  tr:hover td { background: rgba(61,220,155,0.05); }
+  .hl { color: var(--emerald); font-weight: 700; }
+  .warn { color: var(--coral); font-weight: 700; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  a { color: var(--emerald); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Agua Brasil Aberto — Open Subsurface &amp; Groundwater Evidence</h1>
+    <p class="sub">Audited public-register cross-match across Brazil's onshore basins and states (ANP x SIAGAS x Legacy Well PDFs x GRACE). Built by Vinicius Freire, founder of ResonAnza.</p>
+    <div class="badges">
+      <span class="badge">Code: GNU AGPL-3.0</span>
+      <span class="badge">Data &amp; Studies: CC BY-SA 4.0</span>
+      <span class="badge gold">Screening Only — Explicit Limits Attached</span>
+      <span class="badge">Snapshot: 2026-12-24</span>
+    </div>
+  </header>
+
+  <section class="grid-kpi">
+    <div class="kpi"><div class="val">31,363</div><div class="lbl">ANP oil &amp; gas wells indexed</div></div>
+    <div class="kpi"><div class="val">157,282</div><div class="lbl">SIAGAS water wells indexed</div></div>
+    <div class="kpi"><div class="val">1,303</div><div class="lbl">Abandoned/injection &lt;= 1 km of freshwater (19 states)</div></div>
+    <div class="kpi"><div class="val">8,099</div><div class="lbl">Scanned well PDFs with extracted data</div></div>
+    <div class="kpi"><div class="val">17,856</div><div class="lbl">Extracted water analysis rows (20 basins)</div></div>
+    <div class="kpi"><div class="val">-36 +/- 16 km3</div><div class="lbl">Urucuia GRACE storage change (2002-2023)</div></div>
+  </section>
+
+  <div class="limit-box">
+    <strong>EXPLICIT SCIENTIFIC LIMITS:</strong>
+    Proximity (&lt;= 1 km) is spatial screening only, <strong>not</strong> proof of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and field water sampling (~830 wells remain under stricter SIAGAS coordinate/status filters). Legacy chemistry charge balance &lt;= 0.1% (234 of 485) strongly suggests calculated rather than measured sodium. The Potiguar Acu model under spatially blocked cross-validation (451 wells) achieves 24 m median error within 10 km (95% CI 18-34 m), rising to 55-70 m at 15-30 km and ~180 m beyond 30 km (90% intervals cover 88.5% / 399 of 451), with weak zones like the southern Apodi margin explicitly flagged. GRACE (~300 km) provides regional scale context only.
+  </div>
+
+  <div class="map-card">
+    <img src="../figures/brazil-onshore-water-screening-map.png" alt="Brazil onshore oil wells and groundwater screening map">
+  </div>
+
+  <section>
+    <h2>Explore by State or Sedimentary Basin</h2>
+    <div class="controls">
+      <button id="btn-states" class="active" onclick="setMode('states')">By State (26 UFs)</button>
+      <button id="btn-basins" onclick="setMode('basins')">By Basin (44 Basins)</button>
+      <input id="q" type="search" placeholder="Filter state (e.g. PA, SE, RN) or basin (e.g. Potiguar, Solimoes)..." oninput="render()" style="min-width: 300px;">
+      <label style="font-size:13px;color:var(--muted);"><input id="only-hits" type="checkbox" onchange="render()"> Only rows with &lt;= 1 km screening hits</label>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="tbl"></table>
+    </div>
+  </section>
+
+  <section style="margin-top:32px;">
+    <h2>Multi-Basin Crossing Studies (Thermal A01 &amp; Basinal Brines A03)</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:12px;">
+      <div class="map-card" style="margin:0;"><img src="../figures/a01_bht_temperatura_profundidade.png" alt="A01 1,858 BHT across 14 basins"><p class="sub" style="margin-top:8px;font-size:12.5px;">A01: 1,858 BHT readings across 14 basins vs. geothermal gradient lines.</p></div>
+      <div class="map-card" style="margin:0;"><img src="../figures/a01_gradiente_por_bacia.png" alt="A01 gradient by basin"><p class="sub" style="margin-top:8px;font-size:12.5px;">A01: Thermal gradient by basin anchored at climatic surface normal.</p></div>
+      <div class="map-card" style="margin:0;"><img src="../figures/a03_davisson_criss.png" alt="A03 Davisson Criss Basinal Fluid Line"><p class="sub" style="margin-top:8px;font-size:12.5px;">A03: Reconcavo brines on the Davisson &amp; Criss Basinal Fluid Line (slope 0.971 vs. 0.967 literature).</p></div>
+      <div class="map-card" style="margin:0;"><img src="../figures/a03_sodio_x_cloreto.png" alt="A03 Na vs Cl"><p class="sub" style="margin-top:8px;font-size:12.5px;">A03: Sodium vs. chloride against seawater evaporation and halite dissolution lines.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Downloads: <a href="../data/national/summary_by_state.csv">summary_by_state.csv</a> ·
+    <a href="../data/national/summary_by_basin.csv">summary_by_basin.csv</a> ·
+    <a href="../data/national/oil_wells_near_freshwater_1km.csv">oil_wells_near_freshwater_1km.csv (1,526 rows)</a> ·
+    <a href="../data/national/headline_metrics.json">headline_metrics.json</a> ·
+    <a href="../PUBLIC-VS-PRIVATE-MANIFEST.md">Public vs Private Manifest</a>
+  </footer>
+</div>
+
+<script>
+const STATES = [{"state_uf": "SE", "anp_oil_wells_total": "4937", "siagas_water_wells_total": "3002", "abandoned_within_1km_freshwater": "392", "injection_within_1km_freshwater": "265", "abandoned_or_injection_within_1km": "657", "ceded_for_water_extraction": "1", "total_proximity_and_ceded_records": "658"}, {"state_uf": "ES", "anp_oil_wells_total": "2406", "siagas_water_wells_total": "677", "abandoned_within_1km_freshwater": "184", "injection_within_1km_freshwater": "15", "abandoned_or_injection_within_1km": "199", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "199"}, {"state_uf": "BA", "anp_oil_wells_total": "7287", "siagas_water_wells_total": "13900", "abandoned_within_1km_freshwater": "146", "injection_within_1km_freshwater": "8", "abandoned_or_injection_within_1km": "154", "ceded_for_water_extraction": "6", "total_proximity_and_ceded_records": "160"}, {"state_uf": "RN", "anp_oil_wells_total": "8588", "siagas_water_wells_total": "5441", "abandoned_within_1km_freshwater": "99", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "99", "ceded_for_water_extraction": "197", "total_proximity_and_ceded_records": "296"}, {"state_uf": "AL", "anp_oil_wells_total": "992", "siagas_water_wells_total": "508", "abandoned_within_1km_freshwater": "74", "injection_within_1km_freshwater": "2", "abandoned_or_injection_within_1km": "76", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "76"}, {"state_uf": "AM", "anp_oil_wells_total": "568", "siagas_water_wells_total": "5938", "abandoned_within_1km_freshwater": "57", "injection_within_1km_freshwater": "3", "abandoned_or_injection_within_1km": "60", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "60"}, {"state_uf": "MA", "anp_oil_wells_total": "423", "siagas_water_wells_total": "11429", "abandoned_within_1km_freshwater": "26", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "26", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "26"}, {"state_uf": "RS", "anp_oil_wells_total": "25", "siagas_water_wells_total": "15009", "abandoned_within_1km_freshwater": "6", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "6", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "6"}, {"state_uf": "SC", "anp_oil_wells_total": "55", "siagas_water_wells_total": "5496", "abandoned_within_1km_freshwater": "5", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "5", "ceded_for_water_extraction": "1", "total_proximity_and_ceded_records": "6"}, {"state_uf": "PR", "anp_oil_wells_total": "76", "siagas_water_wells_total": "7840", "abandoned_within_1km_freshwater": "5", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "5", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "5"}, {"state_uf": "PE", "anp_oil_wells_total": "6", "siagas_water_wells_total": "10983", "abandoned_within_1km_freshwater": "3", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "3", "ceded_for_water_extraction": "2", "total_proximity_and_ceded_records": "5"}, {"state_uf": "MG", "anp_oil_wells_total": "56", "siagas_water_wells_total": "11710", "abandoned_within_1km_freshwater": "3", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "3", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "3"}, {"state_uf": "CE", "anp_oil_wells_total": "1273", "siagas_water_wells_total": "13107", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "14", "total_proximity_and_ceded_records": "16"}, {"state_uf": "MS", "anp_oil_wells_total": "19", "siagas_water_wells_total": "1519", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "1", "total_proximity_and_ceded_records": "3"}, {"state_uf": "PA", "anp_oil_wells_total": "102", "siagas_water_wells_total": "3313", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "2"}, {"state_uf": "SP", "anp_oil_wells_total": "342", "siagas_water_wells_total": "8301", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "1", "total_proximity_and_ceded_records": "2"}, {"state_uf": "PI", "anp_oil_wells_total": "7", "siagas_water_wells_total": "22140", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "1"}, {"state_uf": "PB", "anp_oil_wells_total": "5", "siagas_water_wells_total": "9371", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "1"}, {"state_uf": "AC", "anp_oil_wells_total": "6", "siagas_water_wells_total": "170", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "1"}, {"state_uf": "MT", "anp_oil_wells_total": "16", "siagas_water_wells_total": "3658", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "RR", "anp_oil_wells_total": "2", "siagas_water_wells_total": "1305", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "RO", "anp_oil_wells_total": "0", "siagas_water_wells_total": "1207", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "RJ", "anp_oil_wells_total": "4085", "siagas_water_wells_total": "929", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "GO", "anp_oil_wells_total": "2", "siagas_water_wells_total": "213", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "TO", "anp_oil_wells_total": "0", "siagas_water_wells_total": "74", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}, {"state_uf": "AP", "anp_oil_wells_total": "85", "siagas_water_wells_total": "42", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "total_proximity_and_ceded_records": "0"}];
+const BASINS = [{"basin": "Sergipe", "anp_oil_wells_total": "4972", "abandoned_within_1km_freshwater": "392", "injection_within_1km_freshwater": "265", "abandoned_or_injection_within_1km": "657", "ceded_for_water_extraction": "1", "indexed_well_profiles": "1052", "extracted_water_analysis_rows": "1950", "indexed_source_files": "12135"}, {"basin": "Espírito Santo", "anp_oil_wells_total": "2093", "abandoned_within_1km_freshwater": "184", "injection_within_1km_freshwater": "15", "abandoned_or_injection_within_1km": "199", "ceded_for_water_extraction": "0", "indexed_well_profiles": "904", "extracted_water_analysis_rows": "1893", "indexed_source_files": "6668"}, {"basin": "Recôncavo", "anp_oil_wells_total": "6857", "abandoned_within_1km_freshwater": "135", "injection_within_1km_freshwater": "8", "abandoned_or_injection_within_1km": "143", "ceded_for_water_extraction": "4", "indexed_well_profiles": "1552", "extracted_water_analysis_rows": "5735", "indexed_source_files": "19863"}, {"basin": "Potiguar", "anp_oil_wells_total": "9632", "abandoned_within_1km_freshwater": "101", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "101", "ceded_for_water_extraction": "210", "indexed_well_profiles": "3286", "extracted_water_analysis_rows": "4819", "indexed_source_files": "21467"}, {"basin": "Alagoas", "anp_oil_wells_total": "958", "abandoned_within_1km_freshwater": "74", "injection_within_1km_freshwater": "2", "abandoned_or_injection_within_1km": "76", "ceded_for_water_extraction": "0", "indexed_well_profiles": "388", "extracted_water_analysis_rows": "1098", "indexed_source_files": "2136"}, {"basin": "Solimões", "anp_oil_wells_total": "370", "abandoned_within_1km_freshwater": "46", "injection_within_1km_freshwater": "3", "abandoned_or_injection_within_1km": "49", "ceded_for_water_extraction": "0", "indexed_well_profiles": "278", "extracted_water_analysis_rows": "562", "indexed_source_files": "2371"}, {"basin": "Paraná", "anp_oil_wells_total": "126", "abandoned_within_1km_freshwater": "19", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "19", "ceded_for_water_extraction": "3", "indexed_well_profiles": "104", "extracted_water_analysis_rows": "943", "indexed_source_files": "914"}, {"basin": "Parnaíba", "anp_oil_wells_total": "265", "abandoned_within_1km_freshwater": "16", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "16", "ceded_for_water_extraction": "0", "indexed_well_profiles": "149", "extracted_water_analysis_rows": "135", "indexed_source_files": "3348"}, {"basin": "Amazonas", "anp_oil_wells_total": "247", "abandoned_within_1km_freshwater": "13", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "13", "ceded_for_water_extraction": "0", "indexed_well_profiles": "178", "extracted_water_analysis_rows": "216", "indexed_source_files": "973"}, {"basin": "Barreirinhas", "anp_oil_wells_total": "125", "abandoned_within_1km_freshwater": "9", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "9", "ceded_for_water_extraction": "0", "indexed_well_profiles": "54", "extracted_water_analysis_rows": "232", "indexed_source_files": "251"}, {"basin": "Tucano Sul", "anp_oil_wells_total": "136", "abandoned_within_1km_freshwater": "6", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "6", "ceded_for_water_extraction": "1", "indexed_well_profiles": "82", "extracted_water_analysis_rows": "173", "indexed_source_files": "426"}, {"basin": "São Francisco", "anp_oil_wells_total": "59", "abandoned_within_1km_freshwater": "3", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "3", "ceded_for_water_extraction": "0", "indexed_well_profiles": "39", "extracted_water_analysis_rows": "11", "indexed_source_files": "757"}, {"basin": "São Luís", "anp_oil_wells_total": "19", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "0", "indexed_well_profiles": "17", "extracted_water_analysis_rows": "28", "indexed_source_files": "71"}, {"basin": "Tucano Central", "anp_oil_wells_total": "13", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "1", "indexed_well_profiles": "9", "extracted_water_analysis_rows": "5", "indexed_source_files": "35"}, {"basin": "Camamu", "anp_oil_wells_total": "96", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Pernambuco-Paraíba", "anp_oil_wells_total": "3", "abandoned_within_1km_freshwater": "2", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "2", "ceded_for_water_extraction": "1", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Acre", "anp_oil_wells_total": "11", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "indexed_well_profiles": "8", "extracted_water_analysis_rows": "29", "indexed_source_files": "34"}, {"basin": "Rio do Peixe", "anp_oil_wells_total": "5", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "indexed_well_profiles": "5", "extracted_water_analysis_rows": "0", "indexed_source_files": "53"}, {"basin": "Jatobá", "anp_oil_wells_total": "2", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "indexed_well_profiles": "1", "extracted_water_analysis_rows": "4", "indexed_source_files": "5"}, {"basin": "Jequitinhonha", "anp_oil_wells_total": "40", "abandoned_within_1km_freshwater": "1", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "1", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Marajó", "anp_oil_wells_total": "18", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "16", "extracted_water_analysis_rows": "3", "indexed_source_files": "64"}, {"basin": "Parecis", "anp_oil_wells_total": "0", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "5", "extracted_water_analysis_rows": "18", "indexed_source_files": "82"}, {"basin": "Tucano Norte", "anp_oil_wells_total": "5", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "3", "extracted_water_analysis_rows": "1", "indexed_source_files": "12"}, {"basin": "Araripe", "anp_oil_wells_total": "2", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "2", "indexed_well_profiles": "2", "extracted_water_analysis_rows": "0", "indexed_source_files": "4"}, {"basin": "Tacutu", "anp_oil_wells_total": "2", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "2", "extracted_water_analysis_rows": "1", "indexed_source_files": "6"}, {"basin": "Campos", "anp_oil_wells_total": "3725", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Santos", "anp_oil_wells_total": "1029", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Ceará", "anp_oil_wells_total": "228", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Foz do Amazonas", "anp_oil_wells_total": "96", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Mucuri", "anp_oil_wells_total": "56", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Cumuruxatiba", "anp_oil_wells_total": "48", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Pará - Maranhão", "anp_oil_wells_total": "34", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Almada", "anp_oil_wells_total": "24", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Pelotas", "anp_oil_wells_total": "20", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Pantanal", "anp_oil_wells_total": "13", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Parecis - Alto Xingu", "anp_oil_wells_total": "10", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Esp¿rito Santo", "anp_oil_wells_total": "6", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "EspÝrito Santo", "anp_oil_wells_total": "5", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Rec¿ncavo", "anp_oil_wells_total": "5", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Parna¿ba", "anp_oil_wells_total": "4", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Bragança - Vizeu", "anp_oil_wells_total": "2", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Jacuípe", "anp_oil_wells_total": "1", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "Rec¶ncavo", "anp_oil_wells_total": "1", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "0"}, {"basin": "braganca", "anp_oil_wells_total": "0", "abandoned_within_1km_freshwater": "0", "injection_within_1km_freshwater": "0", "abandoned_or_injection_within_1km": "0", "ceded_for_water_extraction": "0", "indexed_well_profiles": "0", "extracted_water_analysis_rows": "0", "indexed_source_files": "4"}];
+let mode = 'states';
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-states').classList.toggle('active', m === 'states');
+  document.getElementById('btn-basins').classList.toggle('active', m === 'basins');
+  render();
+}
+
+function fmt(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toLocaleString('en-US') : v;
+}
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const onlyHits = document.getElementById('only-hits').checked;
+  const tbl = document.getElementById('tbl');
+  if (mode === 'states') {
+    const rows = STATES.filter(r => {
+      if (onlyHits && Number(r.abandoned_or_injection_within_1km) === 0) return false;
+      return !q || r.state_uf.toLowerCase().includes(q);
+    });
+    tbl.innerHTML = `<thead><tr>
+      <th>State</th><th>ANP Oil Wells</th><th>SIAGAS Water Wells</th>
+      <th>Abandoned &lt;=1km</th><th>Injection &lt;=1km</th><th>Total &lt;=1km</th><th>Ceded (Water)</th>
+    </tr></thead><tbody>` + rows.map(r => `<tr>
+      <td>${r.state_uf}</td>
+      <td>${fmt(r.anp_oil_wells_total)}</td>
+      <td>${fmt(r.siagas_water_wells_total)}</td>
+      <td class="${Number(r.abandoned_within_1km_freshwater)>0?'hl':''}">${fmt(r.abandoned_within_1km_freshwater)}</td>
+      <td class="${Number(r.injection_within_1km_freshwater)>0?'warn':''}">${fmt(r.injection_within_1km_freshwater)}</td>
+      <td class="${Number(r.abandoned_or_injection_within_1km)>0?'hl':''}">${fmt(r.abandoned_or_injection_within_1km)}</td>
+      <td>${fmt(r.ceded_for_water_extraction)}</td>
+    </tr>`).join('') + `</tbody>`;
+  } else {
+    const rows = BASINS.filter(r => {
+      if (onlyHits && Number(r.abandoned_or_injection_within_1km) === 0) return false;
+      return !q || r.basin.toLowerCase().includes(q);
+    });
+    tbl.innerHTML = `<thead><tr>
+      <th>Basin</th><th>ANP Wells</th><th>Abandoned &lt;=1km</th><th>Injection &lt;=1km</th>
+      <th>Total &lt;=1km</th><th>Ceded</th><th>Profiles</th><th>Water Analyses</th><th>Files</th>
+    </tr></thead><tbody>` + rows.map(r => `<tr>
+      <td>${r.basin}</td>
+      <td>${fmt(r.anp_oil_wells_total)}</td>
+      <td class="${Number(r.abandoned_within_1km_freshwater)>0?'hl':''}">${fmt(r.abandoned_within_1km_freshwater)}</td>
+      <td class="${Number(r.injection_within_1km_freshwater)>0?'warn':''}">${fmt(r.injection_within_1km_freshwater)}</td>
+      <td class="${Number(r.abandoned_or_injection_within_1km)>0?'hl':''}">${fmt(r.abandoned_or_injection_within_1km)}</td>
+      <td>${fmt(r.ceded_for_water_extraction)}</td>
+      <td>${fmt(r.indexed_well_profiles)}</td>
+      <td>${fmt(r.extracted_water_analysis_rows)}</td>
+      <td>${fmt(r.indexed_source_files)}</td>
+    </tr>`).join('') + `</tbody>`;
+  }
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these datasets, crossing studies, or reproducible scripts, please cite this release."
+type: dataset
+title: "Agua Brasil Aberto: Audited Public-Register Cross-Matches and Hydrogeological Modeling for Brazil's Onshore Basins"
+version: "1.0.0"
+date-released: "2026-12-24"
+authors:
+  - family-names: "Freire"
+    given-names: "Vinicius"
+    affiliation: "ResonAnza"
+repository-code: "https://github.com/prinny2/agua-brasil-aberto"
+url: "https://resonanza.com.br"
+license: "AGPL-3.0-only"
+keywords:
+  - groundwater
+  - hydrogeology
+  - Brazil
+  - ANP
+  - SIAGAS
+  - GRACE
+  - hydrochemistry
+  - open-science
+  - document-intelligence
+abstract: >-
+  Audited cross-matches of Brazil's public subsurface registers (31,363 ANP oil wells,
+  157,282 SIAGAS groundwater wells, 8,099 indexed well PDFs, 8,134 profiles, 17,856
+  extracted water analyses, 1,858 BHT readings across 14 basins, Potiguar Acu 3D
+  modeling, Recôncavo Basinal Fluid Line analysis, GRACE/G3P Urucuia satellite mass
+  balance, and public monitoring gaps in Para) with explicit scientific limits and
+  reproducible verification scripts.

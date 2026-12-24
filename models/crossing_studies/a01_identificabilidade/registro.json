@@ -1,0 +1,86 @@
+{
+  "id": "A01",
+  "pergunta": "Com BHT corrigido e formação no fundo do poço, identificam-se razões de condutividade entre formações (q constante, T=Ts+q Σ dz_i/k_i) ou advecção de Bredehoeft & Papadopulos frente a gradiente único?",
+  "hipotese_principal": "Razões de condutividade podem ser identificadas somente se os IC90 bootstrap por poço excluírem 1 e o modelo por camadas melhorar validação espacial sobre gradiente único.",
+  "hipoteses_concorrentes": [
+    "gradiente único T=Ts+αz",
+    "heterogeneidade condutiva em camadas com q constante",
+    "advecção vertical de água segundo modelo de Bredehoeft & Papadopulos (1965)",
+    "curvatura empírica por profundidade como sinal não específico"
+  ],
+  "equacoes": {
+    "gradiente": "T(z)=Ts+αz, z em km e α em °C/km",
+    "camadas": "T(z)=Ts+(q/k_ref)*Σ dz_i/(k_i/k_ref), sem separação de q e k_ref",
+    "alternativa_curva": "T(z)=Ts+a*z+b*z², alternativa empírica que não representa unicamente advecção",
+    "criterio": "IC90 de k_i/k_ref que não contenha 1 é condição necessária, não suficiente, para identificabilidade"
+  },
+  "unidades": {
+    "T": "°C",
+    "z": "m",
+    "gradiente": "°C/km",
+    "razao_k": "adimensional",
+    "q": "não identificável separadamente"
+  },
+  "dados": {
+    "entradas": [
+      {
+        "arquivo": "~/Orquestra/registro/geologia/potiguar_bht.jsonl",
+        "sha256": "63c484e759bb34d118764170a1a30ad3c3c6139864626c578c0e366960188a0f"
+      },
+      {
+        "arquivo": "~/Orquestra/registro/geologia/potiguar_topos_por_poco.json",
+        "sha256": "9ae65072962288f2218bb90e44e762598d3e4fd3578d46adde0dbb691c7eca66"
+      },
+      {
+        "arquivo": "~/Orquestra/registro/geologia/estado_termico.json",
+        "sha256": "2b28aaa1f2376e69974415819c983690884ee42c9e066e8ca2b1d7739b9af7bc"
+      },
+      {
+        "arquivo": "~/Orquestra/registro/geologia/gradiente_brasil_resultados.json",
+        "sha256": "fc9ca6a00c123e87d9d02f314e655b3208e10d477c22c187c3794931c16bec64"
+      },
+      {
+        "arquivo": "~/Orquestra/registro/geologia/relatorio-gradiente-2026-12-15.md",
+        "sha256": "b735f8d9be21481d9c460027a3e8eee88b1c484d4a6f508ba7829dc5f7476fe8"
+      },
+      {
+        "arquivo": "~/Orquestra/mapa/gradiente_brasil_terra.json",
+        "sha256": "b90ca6407413c38865d727df8cc6785d97294de06fb8ca45b3b4fc4ee3c24884"
+      }
+    ]
+  },
+  "filtros_pre_resultado": [
+    "somente bacia Potiguar",
+    "BHT extraído numérico entre 0 e 180 °C e z>=300 m",
+    "excluir direcionais, marinhos e sem coordenada",
+    "deduplicar por poço e profundidade usando mediana",
+    "Ts fixo 27,9 °C da normal INMET conforme relatório de 15/12/2026",
+    "classificar espessuras com os topos por poço; intervalo sem marcador fica other",
+    "CV GroupKFold em blocos espaciais quadrados de ~15 km"
+  ],
+  "criterio_falsificacao_pre_resultado": "Se IC90 de qualquer razão k_i/k_ref incluir 1, aquela razão não é identificável por este teste. Sustentar complexidade requer também menor RMSE espacial que gradiente único; comparar AIC/BIC como apoio, não prova. Advecção permanece não identificável se faltar fluxo/permeabilidade e perfis térmicos contínuos.",
+  "baseline": "Gradiente único com Ts fixo da normal INMET; erro individual de BHT não estimado. O RMSE residual do baseline é registrado apenas como escala composta de ruído, viés espacial e erro de modelo.",
+  "resultados": {"arquivo": "resultados/resumo.json", "bht_disponiveis": 334, "pocos": 313, "Horner_valido_Potiguar": 1, "RMSE_CV_espacial_gradiente_unico_c": 7.2117, "RMSE_CV_espacial_camadas_proxy_c": 10.2057, "razao_other_Acu_IC90": [1.0087, 1.4025], "conclusao": "mecanismos térmicos permanecem não identificáveis porque o conjunto corrigido é insuficiente e o proxy de camadas perde na validação espacial."},
+  "limitacoes": [
+    "BHTs OCR extraídos, não todas corrigidas por Horner; relatório indica apenas 12 poços com Horner multi-corrida e uma série Potiguar",
+    "o relatório menciona erro pequeno em pares corrigido-cru, mas erro individual formal não foi estimado",
+    "formação aproximada por marcadores de topo disponíveis, intervalos ausentes ficam other",
+    "as temperaturas não têm Ts por poço, usam Ts da bacia",
+    "razões efetivas dependem da hipótese de q constante e do modelo de estratos",
+    "sem q medido não separam k absoluto e q",
+    "alternativa quadrática não é modelo físico de advecção",
+    "faixas típicas de k variam muito com porosidade, saturação, orientação e temperatura; requerem fonte por unidade local"
+  ],
+  "rotulos": {
+    "BHT": "extraído; correção documental quando marcada no dado",
+    "topos": "extraído",
+    "Ts": "extraído de relatório INMET",
+    "ajustes": "calculado",
+    "interpretação": "inferido"
+  },
+  "referencias": [
+    "Bredehoeft, J. D. & Papaopulos, I. S. (1965). Rates of vertical groundwater movement estimated from the Earth's thermal profile. Water Resources Research 1(2), 325-328. https://doi.org/10.1029/WR001i002p00325",
+    "USGS (1998). Typical values of thermal conductivity for different lithologies, Open-File Report 98-0034, Appendix FF. https://pubs.usgs.gov/of/1998/ofr-98-0034/FF.pdf",
+    "Utah Geological Survey (2013). Typical Thermal Conductivity Values of Rocks. https://geology.utah.gov/docs/geothermal/ngds/pdf/thermal_conductivity.pdf"
+  ]
+}
