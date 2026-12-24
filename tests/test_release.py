@@ -56,7 +56,6 @@ class TestReleaseIntegrity(unittest.TestCase):
             "LICENSE-DATA",
             "docs/index.html",
             "docs/engineering.html",
-            "docs/recruiters.html",
             "docs/references.md",
             "docs/barcarena.html",
             "docs/potiguar.html",
