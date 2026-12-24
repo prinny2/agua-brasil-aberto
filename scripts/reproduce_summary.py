@@ -22,6 +22,10 @@ def main() -> int:
         states = list(csv.DictReader(f))
     with (ROOT / "data/national/summary_by_basin.csv").open(encoding="utf-8") as f:
         basins = list(csv.DictReader(f))
+    with (ROOT / "data/regional/barcarena_public_siagas_wells.csv").open(encoding="utf-8") as f:
+        barc = list(csv.DictReader(f))
+    with (ROOT / "data/regional/para_municipalities_siagas.csv").open(encoding="utf-8") as f:
+        pa_munis = list(csv.DictReader(f))
 
     ab = sum(1 for r in corr if r["screening_category"] == "abandono_doce")
     inj = sum(1 for r in corr if r["screening_category"] == "injecao_doce")
@@ -31,6 +35,7 @@ def main() -> int:
     }
 
     prox = headline["proximity_screening_1km"]
+    reg = headline["regional_grace_and_north"]
     checks = [
         ("total_records_exported", len(corr), prox["total_records_exported"]),
         ("abandoned_within_1km_freshwater", ab, prox["abandoned_within_1km_freshwater"]),
@@ -42,6 +47,8 @@ def main() -> int:
         ("state_table_injection_sum", sum(int(r["injection_within_1km_freshwater"]) for r in states), inj),
         ("basin_table_abandoned_sum", sum(int(r["abandoned_within_1km_freshwater"]) for r in basins), ab),
         ("basin_table_injection_sum", sum(int(r["injection_within_1km_freshwater"]) for r in basins), inj),
+        ("para_siagas_total_sum", sum(int(r["siagas_wells"]) for r in pa_munis), reg["para_siagas_water_wells"]),
+        ("barcarena_public_wells_exported", len(barc), 76),
     ]
 
     failed = []

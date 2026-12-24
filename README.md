@@ -10,7 +10,8 @@ Built and authored by **Vinicius Freire**, founder of **ResonAnza** (architectur
 
 ## Live Interactive Explorer & Figures
 
-- **Standalone State & Basin Explorer:** open `docs/index.html` locally (no server needed) or via GitHub Pages to filter all **26 states** and **44 basins** and download CSVs.
+- **Live Interactive Real Map & Explorer (EN / PT):** [https://prinny2.github.io/agua-brasil-aberto/](https://prinny2.github.io/agua-brasil-aberto/) — zoomable map of all 1,526 ANP x SIAGAS points + all 76 Barcarena public SIAGAS wells + Paragominas RIMAS gap + Urucuia GRACE footprint, with searchable tables across **26 states**, **44 basins**, and **131 Para municipalities**.
+- **Barcarena & Para Plain-Language Guide & Visual:** `data/regional/para-barcarena-water-plain-guide.md` and `figures/para-barcarena-groundwater-public-data.png` (76 Barcarena public SIAGAS wells: 20-252 m deep, mean pH 5.28, 51% without an aquifer label; Paragominas RIMAS planned 2012, never installed).
 - **Shareable National Screening Map:** `figures/brazil-onshore-water-screening-map.png`
 - **Multi-Basin Thermal & Hydrogeochemistry Figures:**
   - `figures/a01_bht_temperatura_profundidade.png` (1,858 BHT readings across 14 basins)
