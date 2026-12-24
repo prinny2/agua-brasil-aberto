@@ -1,68 +1,74 @@
-# LinkedIn Post Draft v4 — 24/12/2026 (ResonAnza · Open Water Science & Engineering Release)
+# LinkedIn Announcement Draft — Brazil Open Subsurface Water Atlas (24/12/2026)
 
-Purpose: Public water interest + maximum technical/scientific credibility for international engineering/geoscience roles, researchers, and serious ResonAnza partners.
-Zero emojis. Zero em-dashes. No bitter company jab. Audited Dec 24, 2026 numbers from resonanza.db and ~/Orquestra.
-Put links (GitHub repo + Zenodo DOI + resonanza.com.br + lab) in the FIRST COMMENT and attach a high-res Brazil basin map or 4-slide PDF.
+Zero emojis. Zero em-dashes. Plain human voice. All numbers verified across processing stages.
+Attach image: `figures/brazil-onshore-water-screening-map.png` OR `figures/para-barcarena-groundwater-public-data.png` (or 2-slide carousel with `figures/engineering-architecture-and-benchmarks.png`).
+Put all URLs in the FIRST COMMENT (not the post body).
 Status: DRAFT — DO NOT PUBLISH WITHOUT EXPLICIT APPROVAL.
 
 ---
 
 ## English
 
-I am opening the audited studies, derived datasets, and reproducible modeling code we built at ResonAnza on Brazil's groundwater and onshore basins.
+Brazil already has decades of public water and subsurface data. It is just trapped across scanned 1980s PDFs, incompatible agency databases, and disconnected formats.
 
-For the past few months I worked on a simple problem: Brazil has decades of public subsurface data, but almost none of it is readable as one system. Oil wells live in ANP. Water wells live in SIAGAS. Lab sheets sit inside scanned PDFs from the 1980s. Regional groundwater trends sit in NASA/GFZ satellite gravity grids.
+Over the past months, as founder of ResonAnza, I built the scientific data infrastructure to bring those public records into one place—and today I am releasing it as a public, bilingual research atlas: the Brazil Open Subsurface Water Atlas.
 
-So I built the extraction, auditing, and modeling pipelines to put them together across 20 onshore basins and 19 states, from Potiguar, Reconcavo, Sergipe, Alagoas, and Espirito Santo to Solimoes, Amazonas, Parnaiba, Parana, Sao Francisco, Marajo, and groundwater monitoring gaps in Para.
+It is organized into two paths so both geoscientists and engineers can inspect the work:
 
-What is going into the open release (AGPL-3.0 for code, CC BY-SA 4.0 for datasets and studies):
+1. Explore the Science: an interactive clustered national map with radius queries and CSV field exports, regional research pages for Barcarena/Para and Potiguar/Acu, and nine open research areas covering ANP oil wells (31,363), SIAGAS water wells (157,282), legacy hydrochemistry, 3D aquifer modeling, thermal gradients (1,858 BHT across 14 basins), and NASA/GFZ GRACE satellite gravity (-36 +/- 16 km3 in Urucuia at ~300 km regional scale).
 
-- Nationwide screening across 31,363 ANP oil wells and 157,282 SIAGAS water wells. 1,303 abandoned or injection oil wells sit within 1 km of a registered freshwater well (about 830 under strict filters, half in Sergipe). Proximity is triage, not proof of contamination; confirming risk requires casing, cement, depth, and water sampling.
-- Document extraction and hydrochemistry audit across 8,099 indexed well PDFs, 8,134 profiles, and 17,856 extracted water analysis rows. Out of thousands of legacy water reports read, 485 pass a 5% ion balance check, and 234 of those close within 0.1%, pointing to sodium calculated by difference rather than measured.
-- Potiguar Basin and Acu aquifer modeling: 67 of 447 wells with documented casing record data below the Acu top, paired with a 22,232-point subsurface model under spatially blocked cross-validation across 451 wells (24 m median error within 10 km, rising to 55-70 m at 15-30 km and ~180 m beyond 30 km; 90% intervals covering 88.5% of wells, with weak margins like southern Apodi flagged explicitly).
-- Regional context: GRACE/G3P satellite recalculation over Urucuia (-36 +/- 16 km3 between 2002 and 2023, mostly in a 2012 to 2017 step, at ~300 km regional scale) and public monitoring gaps in Para, including a federal RIMAS station planned for Paragominas in 2012 that was never installed.
+2. Explore the Engineering: nine paired engineering case studies documenting the original data, challenges, hybrid Mac + Azure architecture (74,201 files / 286.6 GB SHA-256 verified on Azure Brazil South ZRS, zero open inbound ports), OCR benchmarks (Mac Vision vs. Azure Document Intelligence hitting 92.4% union recall across 502 truth values), stoichiometric meq/L verification gates, and 121 automated macOS test suites.
 
-Open science does not mean giving away the business. Unfiled hardware prototypes, confidential client work, and our internal operational engine (Orquestra) stay private. What belongs in public view is the verifiable evidence on Brazil's water, along with the exact scripts, denominators, and error bars so any researcher, engineer, journalist, or regulator can reproduce or challenge every number.
+Every stage is reported honestly rather than lumped together:
+- 52,701 historical ANP PDFs inventoried (8,099 indexed with extracted records; 377 of 729 OCR review candidates accepted with 360 proven by meq/L stoichiometry, 352 still queued).
+- 1,526 released ANP x SIAGAS spatial screening rows across 44 basins and 26 states (1,303 abandoned or injection wells within 1 km of freshwater, ~830 under stricter filters). Proximity is triage only, never proof of contamination.
+- 451 wells in the Potiguar Acu 3D model under spatially blocked cross-validation (24 m median top error within 10 km, rising to 55-70 m at 15-30 km and ~180 m beyond 30 km; 90% intervals covering 88.5%).
+- In Para (3,313 SIAGAS wells across 131 municipalities), 51% of Barcarena's 76 public wells do not even list an aquifer in the national catalog, and a federal RIMAS monitoring station planned for Paragominas in 2012 was never installed.
 
-If you work in hydrogeology, environmental data engineering, OCR/document intelligence, or scientific computing and want to inspect the datasets or build on them, the repo is open.
+Our internal Orquestra engine, unfiled hardware prototypes, and private commercial work remain strictly closed. Everything built from public records goes out under AGPL-3.0 (code) and CC BY-SA 4.0 (datasets and studies), with automated verification and privacy/IP audit scripts anyone can run.
 
-Merry Christmas to everyone working on hard data problems.
+Merry Christmas to everyone building verifiable software and science from real-world data.
 
-Links to the GitHub repository, maps, and lab notes in the first comment.
+Links to the interactive Atlas, Engineering Case Studies, Portfolio, and GitHub repository in the first comment.
 
 ### First Comment (English)
-Open repository (code, datasets, studies, limits): https://github.com/prinny2/agua-brasil-aberto
-Interactive State & Basin Explorer: https://prinny2.github.io/agua-brasil-aberto/
-Interactive maps and methods: https://resonanza.com.br
-Lab notes and benchmarks: https://prinny2.github.io/lab.html
+Explore the Science (Interactive Atlas & Map): https://prinny2.github.io/agua-brasil-aberto/
+Explore the Engineering (Architecture & 9 Case Studies): https://prinny2.github.io/agua-brasil-aberto/docs/engineering.html
+Barcarena & Para Regional Page: https://prinny2.github.io/agua-brasil-aberto/docs/barcarena.html
+Potiguar & Acu Regional Page: https://prinny2.github.io/agua-brasil-aberto/docs/potiguar.html
+GitHub Repository (AGPL-3.0 / CC BY-SA 4.0): https://github.com/prinny2/agua-brasil-aberto
+Portfolio: https://prinny2.github.io/
 
 ---
 
 ## Português
 
-Estou abrindo os estudos auditados, as bases derivadas e o código reprodutível de modelagem que construí na ResonAnza sobre água subterrânea e bacias terrestres no Brasil.
+O Brasil já tem décadas de dados públicos sobre água e subsolo. O problema é que essa informação fica espalhada em PDFs escaneados dos anos 1980, bancos de órgãos diferentes e formatos incompatíveis.
 
-Nos últimos meses trabalhei num problema direto: o Brasil tem décadas de dados públicos de subsolo, mas quase nada disso pode ser lido como um sistema só. Poços de petróleo ficam na ANP. Poços de água ficam no SIAGAS. Laudos químicos estão presos em PDFs escaneados dos anos 1980. Tendências regionais ficam em grades gravitacionais de satélite da NASA e do GFZ.
+Nos últimos meses, como fundador da ResonAnza, construí a infraestrutura científica e de dados para reunir esses registros públicos — e hoje abro tudo como um atlas público e bilíngue: o Brazil Open Subsurface Water Atlas (Água Brasil Aberto).
 
-Construí os pipelines de extração, auditoria e modelagem para cruzar tudo isso em 20 bacias terrestres e 19 estados, de Potiguar, Recôncavo, Sergipe, Alagoas e Espírito Santo até Solimões, Amazonas, Parnaíba, Paraná, São Francisco, Marajó e lacunas de monitoramento hídrico no Pará.
+Ele tem dois caminhos complementares, para especialistas em geociências e recrutadores/engenheiros de software:
 
-O que entra na abertura pública (AGPL-3.0 para código, CC BY-SA 4.0 para dados e estudos):
+1. Explorar a Ciência: mapa nacional interativo com agrupamento por zoom, busca por raio e exportação CSV, páginas regionais para Barcarena/Pará e Potiguar/Açu, e nove áreas cobrindo poços da ANP (31.363), poços de água do SIAGAS (157.282), hidrogeoquímica histórica, modelagem 3D de aquífero, gradientes térmicos (1.858 BHT em 14 bacias) e gravimetria por satélite GRACE (-36 +/- 16 km3 no Urucuia em escala regional de ~300 km).
 
-- Triagem nacional cruzando 31.363 poços da ANP e 157.282 poços de água do SIAGAS. 1.303 poços de petróleo abandonados ou de injeção ficam a até 1 km de um poço de água doce cadastrado (cerca de 830 sob filtro rigoroso, metade em Sergipe). Proximidade é triagem, não prova de contaminação; confirmar risco exige revestimento, cimento, profundidade e coleta de água.
-- Extração documental e auditoria hidrogeoquímica em 8.099 PDFs indexados, 8.134 perfis e 17.856 linhas de análise de água. Entre milhares de laudos antigos lidos, 485 passam no balanço iônico de 5%, e 234 desses fecham dentro de 0,1%, indício forte de sódio calculado por diferença, não medido.
-- Modelagem da Bacia Potiguar e do aquífero Açu: 67 de 447 poços com revestimento documentado registram dado abaixo do topo do Açu, junto com um modelo de 22.232 pontos em validação cruzada espacial sobre 451 poços (erro mediano de 24 m a até 10 km, subindo para 55-70 m entre 15 e 30 km e ~180 m além de 30 km; intervalos de 90% cobrindo 88,5% dos poços, com bordas fracas como o sul de Apodi marcadas às claras).
-- Contexto regional: recálculo independente de satélite GRACE/G3P no Urucuia (-36 +/- 16 km3 entre 2002 e 2023, concentrados entre 2012 e 2017, escala regional de ~300 km) e lacunas públicas no Pará, incluindo uma estação federal RIMAS prevista para Paragominas em 2012 e nunca instalada.
+2. Explorar a Engenharia: nove estudos de caso de engenharia detalhando dados originais, desafios, arquitetura híbrida Mac + Azure (74.201 arquivos / 286,6 GB verificados por SHA-256 em São Paulo ZRS, zero portas abertas), benchmarks de OCR (Mac Vision + Azure Document Intelligence com 92,4% de recall combinado em 502 valores), guardas estequiométricas em meq/L e 121 suítes automatizadas de teste.
 
-Ciência aberta não significa abrir mão do negócio. Protótipos de hardware sem depósito, trabalho confidencial e o nosso motor interno (Orquestra) continuam privados. O que vai a público é a evidência verificável sobre a água do Brasil, com scripts, denominadores e margens de erro para qualquer pesquisador, engenheiro, jornalista ou órgão público reproduzir ou contestar cada número.
+Cada estágio aparece com seu denominador real, sem misturar fases:
+- 52.701 PDFs históricos da ANP inventariados (8.099 com dado estruturado extraído; 377 de 729 candidatos de revisão aceitos, sendo 360 provados por balanço em meq/L e 352 ainda na fila).
+- 1.526 registros públicos ANP × SIAGAS liberados em 44 bacias e 26 estados (1.303 poços abandonados ou de injeção a até 1 km de água doce; ~830 sob filtro rígido). Proximidade é triagem, nunca prova de contaminação.
+- 451 poços no modelo 3D do Açu em validação cruzada espacial (24 m de erro mediano até 10 km, 55-70 m entre 15 e 30 km e ~180 m além de 30 km; intervalos de 90% cobrindo 88,5%).
+- No Pará (3.313 poços do SIAGAS em 131 municípios), 51% dos 76 poços públicos de Barcarena não informam o aquífero no cadastro nacional, e a estação federal RIMAS prevista para Paragominas em 2012 nunca foi instalada.
 
-Se você trabalha com hidrogeologia, engenharia de dados ambientais, OCR/documentos ou computação científica e quiser inspecionar ou construir em cima das bases, o repositório está aberto.
+O motor interno (Orquestra), protótipos sem depósito e materiais comerciais continuam estritamente privados. O que vem de dado público sai sob AGPL-3.0 (código) e CC BY-SA 4.0 (dados e estudos), com scripts de reprodução e auditoria que qualquer pessoa pode rodar.
 
-Feliz Natal para quem passa o ano resolvendo problema difícil com dado real.
+Feliz Natal para quem passa o ano transformando dado difícil em engenharia e ciência verificável.
 
-Links do repositório, mapas e notas de laboratório no primeiro comentário.
+Links do Atlas interativo, Casos de Engenharia, Portfólio e GitHub no primeiro comentário.
 
 ### Primeiro Comentário (Português)
-Repositório aberto (código, dados, estudos, limites): https://github.com/prinny2/agua-brasil-aberto
-Explorador interativo por Estado e Bacia: https://prinny2.github.io/agua-brasil-aberto/
-Mapas e método: https://resonanza.com.br
-Laboratório e benchmarks: https://prinny2.github.io/lab.html
+Explorar a Ciência (Atlas & Mapa Interativo): https://prinny2.github.io/agua-brasil-aberto/
+Explorar a Engenharia (Arquitetura & 9 Casos de Estudo): https://prinny2.github.io/agua-brasil-aberto/docs/engineering.html
+Página Regional Barcarena & Pará: https://prinny2.github.io/agua-brasil-aberto/docs/barcarena.html
+Página Regional Potiguar & Açu: https://prinny2.github.io/agua-brasil-aberto/docs/potiguar.html
+Repositório GitHub (AGPL-3.0 / CC BY-SA 4.0): https://github.com/prinny2/agua-brasil-aberto
+Portfólio: https://prinny2.github.io/

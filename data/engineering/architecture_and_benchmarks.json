@@ -1,0 +1,68 @@
+{
+  "generated_date": "2026-12-24",
+  "sources": [
+    "benchmark-2026-12-11.json (99 pages, 502 ground-truth values)",
+    "docintel-local.md (2026-12-15 local MLX LoRA evaluation on held-out wells)",
+    "arquitetura.json & Azure verified storage inventory (2026-12-22)"
+  ],
+  "ocr_benchmark_99_pages": {
+    "pages_tested": 99,
+    "basins": {
+      "potiguar": 50,
+      "reconcavo": 49
+    },
+    "ground_truth_values": 502,
+    "recall_azure_di_all": 83.3,
+    "recall_mac_vision_all": 84.1,
+    "recall_union_all": 92.4,
+    "doubtful_digits_subset_n": 111,
+    "recall_azure_di_doubtful": 64.0,
+    "recall_mac_vision_doubtful": 30.6,
+    "recall_union_doubtful": 66.7,
+    "sec_per_page_di": 8.65,
+    "sec_per_page_mac": 0.493,
+    "s0_pages_processed": 2592,
+    "s0_estimated_cost_usd": 25.92
+  },
+  "vision_review_729_candidates": {
+    "total_candidates": 729,
+    "accepted_decisions": 377,
+    "proven_by_meq_stoichiometry": 360,
+    "queued_for_human_review": 352
+  },
+  "local_mlx_lora_eval_2026_12_15": {
+    "model": "orquestra-agua (Qwen3-4B LoRA via MLX, 38 min train, 6.3 GB peak RAM)",
+    "real_pages_correct_of_116": {
+      "baseline": 20,
+      "few_shot": 27,
+      "finetuned": 28
+    },
+    "structured_text_correct_of_326": {
+      "baseline": 144,
+      "few_shot": 181,
+      "finetuned": 271
+    },
+    "empty_forms_no_hallucination_of_40": {
+      "baseline": 3,
+      "few_shot": 40,
+      "finetuned": 40
+    },
+    "median_sec_per_block": {
+      "baseline": 8.5,
+      "few_shot": 4.3,
+      "finetuned": 1.2
+    },
+    "honest_limit": "Only 60 of 116 real-page values exist in upstream OCR text; upstream image reading, not more LoRA training, is the bottleneck."
+  },
+  "cloud_and_storage_verified_2026_12_22": {
+    "azure_brazil_south_zrs_files": 74201,
+    "azure_brazil_south_zrs_gb": 286.6,
+    "sha256_verified_files": 74201,
+    "east_us_secondary_copy_files": 2478,
+    "east_us_secondary_copy_gib": 106.26,
+    "mac_originals_freed_after_proof": 2478,
+    "mac_originals_freed_gb": 114,
+    "orquestra_macos_test_suites_passing_2026_12_22": 121,
+    "architecture_boundary": "MacBook central (native app, local DB, 3D model) + Azure Brazil South (ZRS storage, batch compute, East US secondary copy). Exchange via storage queue + SHA-256 manifests; zero open inbound ports."
+  }
+}

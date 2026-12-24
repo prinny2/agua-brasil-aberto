@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Engineering · Brazil Open Subsurface Water Atlas</title>
+<meta name="description" content="Nine engineering case studies turning fragmented Brazilian subsurface records into verified, reproducible data pipelines on macOS and Azure.">
+<style>
+  :root {
+    --bg:#04140f; --panel:#082018; --panel2:#0c2c21; --border:#173f30;
+    --text:#eef5f0; --muted:#93b7a6; --emerald:#3ddc9b; --gold:#fbbf24; --coral:#f87171; --sky:#38bdf8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"IBM Plex Sans","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1200px; margin:0 auto; padding:24px 20px 88px; }
+  nav.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+  .brand { font-weight:700; font-size:15px; color:var(--text); text-decoration:none; } .brand span { color:var(--emerald); }
+  .navlinks { display:flex; flex-wrap:wrap; gap:10px; font-size:13.2px; align-items:center; }
+  .navlinks a { color:var(--muted); text-decoration:none; padding:5px 9px; border-radius:6px; }
+  .navlinks a:hover { color:var(--emerald); }
+  .navlinks a.path-pill { border:1px solid var(--border); background:var(--panel); }
+  .navlinks a.cur { background:var(--emerald); color:#04140f; font-weight:700; border-color:var(--emerald); }
+  h1 { margin:0 0 8px; font-size:31px; letter-spacing:-0.02em; line-height:1.18; }
+  h2 { margin:36px 0 12px; font-size:22px; letter-spacing:-0.01em; }
+  h3 { margin:0 0 8px; font-size:18px; color:var(--emerald); }
+  .sub { color:var(--muted); margin:0; font-size:15.8px; max-width:860px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .badge { font-size:11.8px; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--panel); color:var(--emerald); }
+  .badge.gold { color:var(--gold); border-color:rgba(251,191,36,0.45); }
+  .badge.sky { color:var(--sky); border-color:rgba(56,189,248,0.45); }
+  .kpi-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:11px; margin:20px 0 26px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px 15px; }
+  .kpi .val { font-size:22px; font-weight:700; color:var(--sky); }
+  .kpi .lbl { font-size:12.2px; color:var(--muted); margin-top:3px; }
+  .fig { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin:18px 0 28px; }
+  .fig img { width:100%; height:auto; border-radius:8px; display:block; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 24px; }
+  .toc a { font-size:12.5px; color:var(--text); background:var(--panel); border:1px solid var(--border); padding:6px 11px; border-radius:8px; text-decoration:none; }
+  .toc a:hover { border-color:var(--emerald); color:var(--emerald); }
+  .case { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:20px; }
+  .case-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px; }
+  .case-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; }
+  .slot { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:13.5px; color:var(--muted); }
+  .slot b { display:block; color:var(--text); font-size:12.2px; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px; }
+  .slot.contrib { border-color:rgba(61,220,155,0.45); background:rgba(61,220,155,0.05); }
+  .slot.contrib b { color:var(--emerald); }
+  .slot.lim { border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.05); }
+  .slot.lim b { color:var(--gold); }
+  button, a.btn { background:var(--panel2); color:var(--emerald); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:12.6px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+  button.active { background:var(--emerald); color:#04140f; border-color:var(--emerald); }
+  a { color:var(--emerald); }
+  .sticky-warn { position:fixed; bottom:0; left:0; right:0; z-index:1200; background:rgba(10,28,20,0.96); border-top:2px solid var(--gold); padding:9px 20px; font-size:12.5px; text-align:center; }
+  .sticky-warn strong { color:var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a class="brand" href="index.html">Brazil Open <span>Subsurface Water Atlas</span></a>
+    <div class="navlinks">
+      <a class="path-pill" href="index.html" data-en="Explore the Science" data-pt="Explorar a Ciência">Explore the Science</a>
+      <a class="path-pill cur" href="engineering.html" data-en="Explore the Engineering" data-pt="Explorar a Engenharia">Explore the Engineering</a>
+      <a href="barcarena.html">Barcarena &amp; Para</a>
+      <a href="potiguar.html">Potiguar &amp; Acu</a>
+      <a href="https://github.com/prinny2/agua-brasil-aberto" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://prinny2.github.io/" target="_blank" rel="noopener">Portfolio</a>
+      <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="lang-pt" onclick="setLang('pt')">PT</button>
+    </div>
+  </nav>
+
+  <header>
+    <h1 data-en="Explore the Engineering: Scientific Data Infrastructure" data-pt="Explorar a Engenharia: Infraestrutura de Dados Científicos">Explore the Engineering: Scientific Data Infrastructure</h1>
+    <p class="sub" data-en="Nine paired engineering case studies showing how raw 1980s scans, scattered public registries, satellite grids, and Azure cloud compute were engineered into an auditable, reproducible water atlas — without exposing proprietary internals." data-pt="Nove estudos de caso de engenharia mostrando como PDFs dos anos 1980, cadastros públicos dispersos, grades de satélite e nuvem Azure viraram um atlas hídrico auditável e reprodutível — mantendo privado o núcleo proprietário.">Nine paired engineering case studies showing how raw 1980s scans, scattered public registries, satellite grids, and Azure cloud compute were engineered into an auditable, reproducible water atlas — without exposing proprietary internals.</p>
+    <div class="badges">
+      <span class="badge sky">Python · Swift/Vision · Terraform · Azure ZRS</span>
+      <span class="badge">74,201 Cloud Files SHA-256 Verified (286.6 GB)</span>
+      <span class="badge">121 Test Suites Passing (macOS, 22 Dec 2026)</span>
+      <span class="badge gold">Proprietary Orquestra Engine &amp; Unfiled IP Kept Private</span>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="val">74,201</div><div class="lbl" data-en="Files (286.6 GB) SHA-256 verified in Azure Brazil South ZRS" data-pt="Arquivos (286,6 GB) conferidos por SHA-256 na Azure SP ZRS">Files (286.6 GB) SHA-256 verified in Azure Brazil South ZRS</div></div>
+    <div class="kpi"><div class="val">92.4%</div><div class="lbl" data-en="Union OCR recall (Mac Vision 0.49 s/p + Azure DI 8.65 s/p on 502 values)" data-pt="Recall combinado de OCR (Mac Vision 0,49 s/p + Azure DI 8,65 s/p em 502 valores)">Union OCR recall (Mac Vision 0.49 s/p + Azure DI 8.65 s/p on 502 values)</div></div>
+    <div class="kpi"><div class="val">377 / 729</div><div class="lbl" data-en="OCR candidates accepted (360 meq-proven; 352 queued for human review)" data-pt="Candidatos OCR aceitos (360 provados em meq/L; 352 em fila humana)">OCR candidates accepted (360 meq-proven; 352 queued for human review)</div></div>
+    <div class="kpi"><div class="val">121</div><div class="lbl" data-en="Automated test suites passing on macOS + release hygiene gates" data-pt="Suítes de teste automatizadas passando no Mac + portões de higiene">Automated test suites passing on macOS + release hygiene gates</div></div>
+    <div class="kpi"><div class="val">0 Ports</div><div class="lbl" data-en="Storage-queue + SHA-256 manifest cloud sync (no exposed inbound ports)" data-pt="Troca via fila de armazenamento + SHA-256 (zero portas abertas)">Storage-queue + SHA-256 manifest cloud sync (no exposed inbound ports)</div></div>
+  </section>
+
+  <div class="fig">
+    <img src="../figures/engineering-architecture-and-benchmarks.png" alt="Hybrid Mac and Azure architecture and OCR/LLM benchmark charts">
+  </div>
+
+  <div class="toc">
+    <a href="#eng-1">1. National Spatial ETL</a>
+    <a href="#eng-2">2. Barcarena &amp; Para Audit</a>
+    <a href="#eng-3">3. Potiguar Acu 3D &amp; Spatial CV</a>
+    <a href="#eng-4">4. OCR &amp; Document Intelligence</a>
+    <a href="#eng-5">5. Hydrochemistry &amp; PHREEQC</a>
+    <a href="#eng-6">6. GRACE Satellite Processing</a>
+    <a href="#eng-7">7. Geothermal BHT &amp; Physics</a>
+    <a href="#eng-8">8. Multi-Agency Crossing Engine</a>
+    <a href="#eng-9">9. Hybrid Cloud, CI &amp; Security Gates</a>
+  </div>
+
+  <!-- CASE 1 -->
+  <article class="case" id="eng-1">
+    <div class="case-head">
+      <div><h3>Case 1 · National Water Intelligence Pipeline (ANP x SIAGAS)</h3><span style="font-size:12.8px;color:var(--muted);">Spatial Data Engineering · Coordinate Cleansing · Web GIS</span></div>
+      <a class="btn" href="index.html#sci-1">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>31,363 oil/gas wells (ANP public CSV/shapefiles) and 157,282 groundwater wells (SGB/SIAGAS) across 26 Brazilian states and 44 basins.</div>
+      <div class="slot"><b>2. Technical Challenges</b>Inconsistent coordinate precision, mixed basin spelling (accented vs ASCII), legacy 2000s registrations (~75% of SIAGAS), and ~10% approximate coordinates that inflate naive spatial joins.</div>
+      <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static CSV exports, and a client-side Leaflet + MarkerCluster web GIS with canvas rendering and client-side haversine radius queries.</div>
+      <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized compact coordinate arrays directly into a zero-backend static explorer with CSV export.</div>
+      <div class="slot"><b>5. Validation</b><code>scripts/reproduce_summary.py</code> deterministically verifies all 1,526 rows (1,010 abandoned + 293 injection/disposal across 19 states + 223 ceded wells) against state and basin totals (12/12 checks passing).</div>
+      <div class="slot lim"><b>6. Limitations</b>1 km proximity is spatial triage, not hydraulic connectivity. Stricter filters narrow 1,303 to ~830 pairs; local verification requires casing, cement, depth, and water sampling.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed schema normalization, epistemic labeling (<code>estimated_screening</code>), strict-vs-broad filter separation, Leaflet MarkerCluster + radius query UI, and automated CSV integrity checks.</div>
+    </div>
+  </article>
+
+  <!-- CASE 2 -->
+  <article class="case" id="eng-2">
+    <div class="case-head">
+      <div><h3>Case 2 · Barcarena &amp; Para Public Registry Audit</h3><span style="font-size:12.8px;color:var(--muted);">Municipal ETL · Data Completeness Diagnostics · Visualization</span></div>
+      <a class="btn" href="barcarena.html">Open Barcarena Regional Page &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>3,313 public SIAGAS groundwater wells in Para across 131 municipalities, 76 Barcarena wells (depths 20–252 m, pH, EC, TDS), 102 ANP wells in Para, and SGB/RIMAS station planning records (RIGeo 503ede08, p. 30).</div>
+      <div class="slot"><b>2. Technical Challenges</b>Missing aquifer metadata (39 of 76 Barcarena wells unlabeled), sparse conductivity records (54 of 76), and separating documented monitoring gaps from unsupported contamination claims.</div>
+      <div class="slot"><b>3. Architecture</b>SQL aggregation into municipal (<code>para_municipalities_siagas.csv</code>) and well-level (<code>barcarena_public_siagas_wells.csv</code>) tables backing a 3-panel Matplotlib diagnostic figure and dedicated regional web page.</div>
+      <div class="slot"><b>4. Implementation</b>Automated aquifer label cleansing, computed depth/pH/TDS aggregates per municipality, mapped all 76 Barcarena wells scaled by depth, and cross-referenced Paragominas's uninstalled 2012 RIMAS station.</div>
+      <div class="slot"><b>5. Validation</b>Reproducibility checks enforce exact sum (3,313 Para wells across 131 cities; 76 Barcarena wells) and visual inspection confirmed zero label overlaps on the 3-panel diagnostic PNG.</div>
+      <div class="slot lim"><b>6. Limitations</b>Proves public baseline/monitoring blind spots only; stratigraphy below ~180 m in Barcarena remains debated in public geology and cannot be settled from catalog tables alone.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Built the Para municipal ETL, Barcarena diagnostic plots, plain-language EN/PT documentation, and strict non-accusatory framing tied strictly to public agency sources.</div>
+    </div>
+  </article>
+
+  <!-- CASE 3 -->
+  <article class="case" id="eng-3">
+    <div class="case-head">
+      <div><h3>Case 3 · Potiguar Basin &amp; Acu 3D Spatial Cross-Validation</h3><span style="font-size:12.8px;color:var(--muted);">Geostatistics · Kriging / Gaussian Processes · Anti-Leakage Testing</span></div>
+      <a class="btn" href="potiguar.html">Open Potiguar Regional Page &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>451 Potiguar oil wells with extracted Acu formation tops, 447 wells with documented casing intervals, and 9,630 ANP wells in the Potiguar Basin.</div>
+      <div class="slot"><b>2. Technical Challenges</b>Random train/test splits dramatically understate spatial map error due to clustered wells; edge zones like southern Apodi lack dense control; naive automated re-runs must never silently overwrite published grids.</div>
+      <div class="slot"><b>3. Architecture</b>22,232-point 1 km interpolation grid evaluated by <b>15 km spatially blocked cross-validation</b>, decoupled from an automated retest stage that compares deltas against the published baseline without overwriting it.</div>
+      <div class="slot"><b>4. Implementation</b>Implemented distance-stratified error tracking (&lt;=10 km vs 15–30 km vs &gt;30 km), calibrated 90% prediction intervals, casing-vs-top intersection audit (67/447 below top), and leakage guards.</div>
+      <div class="slot"><b>5. Validation</b>451-well spatial CV: 24 m median error within 10 km (95% CI 18–34 m), 55–70 m at 15–30 km, ~180 m beyond 30 km; 90% intervals cover 88.5% (399/451). Retest reproduced within 3.5 m max delta.</div>
+      <div class="slot lim"><b>6. Limitations</b>Southern Apodi margin overpredicts base depth by ~84 m on 6/7 test wells; zero validation wells beyond 30 km; structural fault throws are not explicitly modeled.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Replaced random CV with spatially blocked CV, enforced distance-error curves and interval coverage honesty (88.5% vs claimed 90%), and authored anti-leakage tests.</div>
+    </div>
+  </article>
+
+  <!-- CASE 4 -->
+  <article class="case" id="eng-4">
+    <div class="case-head">
+      <div><h3>Case 4 · Historical Scanned PDFs, OCR &amp; Stoichiometric Guards</h3><span style="font-size:12.8px;color:var(--muted);">Document Intelligence · Apple Vision · Azure DocIntel · MLX LoRA</span></div>
+      <a class="btn" href="index.html#sci-4">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>52,701 historical ANP well PDFs (~19,900 scanned); 8,099 PDFs indexed with extracted records; 99 benchmark pages (502 truth values) and 729 doubtful-digit candidates.</div>
+      <div class="slot"><b>2. Technical Challenges</b>Degraded 1980s scans, skewed tables, decimal/thousand-separator OCR flips (e.g., 32,088 vs 52,072 mg/L), and LLM hallucination on empty forms (baseline invented numbers on 37/40 blank pages).</div>
+      <div class="slot"><b>3. Architecture</b>Multi-tier OCR waterfall: fast local Apple Vision OCR (0.49 s/page) + deterministic regex -&gt; Azure Document Intelligence S0 (8.65 s/page) on 2,592 doubtful pages (~$25.92) -&gt; Vision LLM batch review gated by a deterministic meq/L code check.</div>
+      <div class="slot"><b>4. Implementation</b>Built ground-truth benchmark harness, trained a Qwen3-4B MLX LoRA (<code>orquestra-agua</code>, 38 min, 6.3 GB peak RAM) for unaligned text blocks, and enforced <code>mg/L == meq/L * eq_weight (+/-3%)</code> in code before accepting any automated fix.</div>
+      <div class="slot"><b>5. Validation</b>99-page benchmark: Union recall 92.4% (64.0% vs 30.6% Mac on doubtful digits). Of 729 review candidates, 377 accepted (360 meq-proven), 352 queued. LoRA cut empty-form hallucination from 37/40 to 0/40 and latency from 8.5 s to 1.2 s/block.</div>
+      <div class="slot lim"><b>6. Limitations</b>Not all 52,701 PDFs are extracted. On messy real pages, LoRA scored 28/116 vs 27/116 few-shot because only 60/116 values existed in upstream OCR text — proving upstream vision is the true bottleneck.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed the cost-tiered OCR pipeline, wrote the ground-truth benchmark and deterministic stoichiometric validator that caught real LLM digit errors, and stopped LoRA training once measurement proved the bottleneck sat upstream.</div>
+    </div>
+  </article>
+
+  <!-- CASE 5 -->
+  <article class="case" id="eng-5">
+    <div class="case-head">
+      <div><h3>Case 5 · Hydrochemistry Audit &amp; PHREEQC Modeling (A03)</h3><span style="font-size:12.8px;color:var(--muted);">Geochemistry Engineering · Deterministic Rules · PHREEQC</span></div>
+      <a class="btn" href="index.html#sci-5">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>17,856 extracted water analysis rows (~7,000 legacy PDF reports across 12 basins) and 260 filtered samples for Study A03 (205 Reconcavo, 55 Potiguar).</div>
+      <div class="slot"><b>2. Technical Challenges</b>Standard 5% charge-balance checks pass back-calculated sodium (masking unmeasured ions); KCl drilling mud contaminates K/Na ratios; <code>TDS = 0.65 * EC</code> underestimates brines &gt;150 g/L; 11 PHREEQC runs failed convergence.</div>
+      <div class="slot"><b>3. Architecture</b>Standalone Python stoichiometric auditor (<code>models/charge_balance_audit.py</code>) coupled with PHREEQC (<code>phreeqc.dat</code> and <code>pitzer.dat</code>) equilibrium modeling and Davisson &amp; Criss linear regression (<code>models/crossing_studies/a03_mistura</code>).</div>
+      <div class="slot"><b>4. Implementation</b>Added three independent quality flags: 5% charge-balance pass (485 reports; 385 with all 6 ions measured), &lt;=0.1% calculated-Na suspicion flag (234 of 485), and K/Na &gt; 0.10 meq mud-contamination flag (16 of 47 K-measured reports).</div>
+      <div class="slot"><b>5. Validation</b>Reconcavo brines match published Davisson &amp; Criss Basinal Fluid Line (slope 0.971 / intercept 131 vs 0.967 / 140); unit tests verify calculated-Na and KCl-mud flags deterministically.</div>
+      <div class="slot lim"><b>6. Limitations</b>6 of 120 initial candidates failed page-by-page manual inspection, leaving 114 formation-water candidates under geological review. BFL alignment shows compatibility with Na-Ca exchange, not proof of mechanism.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Built <code>charge_balance_audit.py</code>, uncovered the &lt;=0.1% calculated-Na artifact and 0.65*EC brine bias through manual page audits, and implemented reproducible A03 tests.</div>
+    </div>
+  </article>
+
+  <!-- CASE 6 -->
+  <article class="case" id="eng-6">
+    <div class="case-head">
+      <div><h3>Case 6 · GRACE / G3P Satellite Gravimetry Pipeline</h3><span style="font-size:12.8px;color:var(--muted);">Remote Sensing · Gridded Mass Balance · Uncertainty Bounds</span></div>
+      <a class="btn" href="index.html#sci-6">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>Open NASA GSFC mascons, COST-G, and GFZ G3P groundwater storage grids (2002–2023) plus ANA/SNIRH official Brazilian aquifer polygon boundaries.</div>
+      <div class="slot"><b>2. Technical Challenges</b>CSR (Texas) server TLS failure required multi-center redundancy; GRACE measures total terrestrial water (~300 km footprint), risking false equivalence with local aquifer wells if scale limits are omitted.</div>
+      <div class="slot"><b>3. Architecture</b>Four-stage reproducible script pipeline fetching multi-product gravity grids, clipping to ANA aquifer masks, and computing uncertainty-bounded time series (<code>data/regional/grace_regional_summary.json</code>).</div>
+      <div class="slot"><b>4. Implementation</b>Recalculated Urucuia (-36 +/- 16 km3, 2002–2023; G3P closely matching Camacho 2023's -31 km3) and Sao Francisco (-7.5 +/- 3.3 km3/yr), explicitly identifying the 2012–2017 step change rather than assuming linear depletion.</div>
+      <div class="slot"><b>5. Validation</b>Cross-checked across three independent gravity solutions (GSFC, COST-G, G3P) and benchmarked minimum reliable spatial area (~63,000 km2 per Vishwakarma 2018).</div>
+      <div class="slot lim"><b>6. Limitations</b>~300 km spatial resolution means GRACE cannot validate 1 km local grids (e.g. Acu) or site-level pumping impacts; RIMAS well cross-checking remains pending.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Engineered the multi-center fallback pipeline, quantified full uncertainty intervals, and enforced strict scale separation between satellite mass balance and local borehole models.</div>
+    </div>
+  </article>
+
+  <!-- CASE 7 -->
+  <article class="case" id="eng-7">
+    <div class="case-head">
+      <div><h3>Case 7 · Thermal Geophysics (Horner BHT) &amp; Physics Benchmarks</h3><span style="font-size:12.8px;color:var(--muted);">Scientific Computing · Symplectic Integrators · Regex OCR Parsing</span></div>
+      <a class="btn" href="index.html#sci-7">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>1,858 bottom-hole temperature (BHT) readings across 14 onshore basins, 45 spatially validated Potiguar temperatures, and Petrobras extrapolation sheets.</div>
+      <div class="slot"><b>2. Technical Challenges</b>OCR scans copy identical BHT values across multiple circulation times (<code>armadilha_agp</code>), cooling curves appear inverted, and ungrounded additive rules (<code>+12 C</code>) introduce circular assumptions.</div>
+      <div class="slot"><b>3. Architecture</b>Zero-I/O deterministic library (<code>models/horner.py</code>) plus isolated scientific physics benchmarks (F01 symplectic integrators, F02 Lorenz/SINDy noise tolerance, F03 2D Ising) testing numerical stability before trusting applied fits.</div>
+      <div class="slot"><b>4. Implementation</b>Implemented multi-run Horner regression with explicit rejection codes (<code>armadilha_agp</code>, <code>invertido</code>, <code>dt_unico</code>), Harrison (1983) comparison, and 15 km spatial block validation comparing single-gradient vs empirical curvature.</div>
+      <div class="slot"><b>5. Validation</b>Unit tests verify rejection of flat-copy traps and inverted logs (<code>models/test_horner.py</code>, 5/5 passing); spatial validation shows 5.3 C error (curvature) vs 6.3 C (30.5 C/km gradient); Yoshida symplectic benchmark preserves energy to 10^-13.</div>
+      <div class="slot lim"><b>6. Limitations</b>Layer-by-layer thermal conductivity and groundwater advection remain non-identifiable from current sparse BHT readings; continuous temperature logs and core measurements are required.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Built the stateless <code>horner.py</code> parser/validator, flagged and isolated circular literature rules, and proved identifiability limits through controlled synthetic benchmarks (F01–F03).</div>
+    </div>
+  </article>
+
+  <!-- CASE 8 -->
+  <article class="case" id="eng-8">
+    <div class="case-head">
+      <div><h3>Case 8 · Energy &amp; Water Infrastructure Crossings (ANP x SIAGAS x ANEEL)</h3><span style="font-size:12.8px;color:var(--muted);">Multi-Registry Spatial Joins · Municipal Risk &amp; Reuse Screening</span></div>
+      <a class="btn" href="index.html#sci-8">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>ANP oil/gas wells (31,363), SGB/SIAGAS water wells (157,282), and ANEEL power-generation registry combined across Brazilian municipalities.</div>
+      <div class="slot"><b>2. Technical Challenges</b>Disjoint identifiers across three federal ministries, differing coordinate datums/precisions, and preventing spatial overlap counts from being misread as operational fault or regulatory claims.</div>
+      <div class="slot"><b>3. Architecture</b>Automated cross-registry spatial join engine computing municipal overlap summaries, ceded-well water reuse tracking, and power-plant proximity overlays.</div>
+      <div class="slot"><b>4. Implementation</b>Identified 115 municipalities where onshore oil wells and freshwater wells overlap within 1 km, cataloged all 223 former oil wells officially ceded for water extraction (197 in RN), and flagged 41 planned/existing solar plants within 1.5 km of legacy wells.</div>
+      <div class="slot"><b>5. Validation</b>All ceded-well and municipal totals tie deterministically to <code>resonanza.db</code> (<code>reproduce_summary.py</code>); cross-checked against public regulatory bulletins.</div>
+      <div class="slot lim"><b>6. Limitations</b>Geographic overlap highlights planning intersections for municipalities and utilities — not operational incidents, groundwater liability, or commercial partnerships.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Conceived and built the 3-agency spatial crossing pipeline and separated public geographic context from private commercial targeting lists.</div>
+    </div>
+  </article>
+
+  <!-- CASE 9 -->
+  <article class="case" id="eng-9">
+    <div class="case-head">
+      <div><h3>Case 9 · Hybrid Mac + Azure Infrastructure, CI &amp; Security Gates</h3><span style="font-size:12.8px;color:var(--muted);">Cloud Engineering · Terraform · SHA-256 Verification · Hygiene Automation</span></div>
+      <a class="btn" href="index.html#sci-9">View Science Study &rarr;</a>
+    </div>
+    <div class="case-grid">
+      <div class="slot"><b>1. Original Data</b>74,201 public archive files (286.6 GB across well folders, LAS logs, and PDFs) + 20 macOS <code>launchd</code> scheduled automation jobs + Azure Brazil South &amp; East US storage accounts.</div>
+      <div class="slot"><b>2. Technical Challenges</b>Preventing silent data loss when freeing 114 GB (2,478 files) from laptop SSD; avoiding Azure TCP drops on &gt;1.3 GB files; protecting credentials, unfiled IP, and private business files during public open-science releases.</div>
+      <div class="slot"><b>3. Architecture</b>MacBook central (local DB, native Swift UI, 3D model) paired with Azure Brazil South ZRS (<code>Standard_ZRS</code>) + East US secondary replica, exchanging work strictly via storage-queue manifests and SHA-256 verification — zero open inbound ports.</div>
+      <div class="slot"><b>4. Implementation</b>Read back every cloud object to verify 74,201/74,201 SHA-256 hashes (plus 40 random restore tests &amp; 106.26 GiB East US secondary verification) before deleting a single local duplicate; wrote allowlist exporter + <code>audit_release.py</code> regex/policy gate.</div>
+      <div class="slot"><b>5. Validation</b>121 macOS Orquestra test suites passing (22 Dec 2026); Azure Blob deletion alert verified in 10 min; <code>audit_release.py</code> + <code>reproduce_summary.py</code> + <code>unittest</code> run automatically before every public release push.</div>
+      <div class="slot lim"><b>6. Limitations</b>GPU VM quota in Brazil South/East US sits at 0 pending support approval; internal <code>Orquestra</code> engine, unfiled hardware prototypes, and private commercial files remain strictly outside public repos.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Architected the zero-port Mac+Azure topology, implemented SHA-256 readback proofs before local cleanup, and built the automated privacy/IP/secret gate that enforces the public-vs-private boundary.</div>
+    </div>
+  </article>
+</div>
+
+<div class="sticky-warn">
+  <strong>SCIENTIFIC &amp; ENGINEERING BOUNDARY:</strong> Spatial proximity (&lt;=1 km) is screening triage, NOT proof of contamination. Proprietary internal tooling (<code>Orquestra</code>), credentials, commercial dossiers, and unfiled hardware IP remain private.
+</div>
+
+<script>
+function setLang(l) {
+  document.getElementById('lang-en').classList.toggle('active', l === 'en');
+  document.getElementById('lang-pt').classList.toggle('active', l === 'pt');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = l === 'pt' ? el.getAttribute('data-pt') : el.getAttribute('data-en');
+  });
+}
+</script>
+</body>
+</html>

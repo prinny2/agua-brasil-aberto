@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potiguar Basin &amp; Acu Aquifer Study · Brazil Open Subsurface Water Atlas</title>
+<style>
+  :root { --bg:#04140f; --panel:#082018; --border:#173f30; --text:#eef5f0; --muted:#93b7a6; --emerald:#3ddc9b; --gold:#fbbf24; --sky:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"IBM Plex Sans","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 80px; }
+  nav.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+  .brand { font-weight:700; font-size:15px; color:var(--text); text-decoration:none; } .brand span { color:var(--emerald); }
+  .navlinks { display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; } .navlinks a { color:var(--muted); text-decoration:none; } .navlinks a:hover, .navlinks a.cur { color:var(--emerald); }
+  h1 { margin:0 0 8px; font-size:30px; } h2 { margin:32px 0 12px; font-size:21px; } h3 { margin:0 0 6px; font-size:15.5px; color:var(--emerald); }
+  .sub { color:var(--muted); margin:0 0 18px; font-size:15.5px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .fig { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin:20px 0; }
+  .fig img { width:100%; height:auto; border-radius:8px; display:block; }
+  .limit { background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.5); border-radius:10px; padding:14px 18px; margin:20px 0; font-size:14px; }
+  .limit strong { color:var(--gold); }
+  a { color:var(--emerald); }
+  .sticky-warn { position:fixed; bottom:0; left:0; right:0; background:rgba(10,28,20,0.96); border-top:2px solid var(--gold); padding:9px 20px; font-size:12.5px; text-align:center; }
+  .sticky-warn strong { color:var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a class="brand" href="index.html">Brazil Open <span>Subsurface Water Atlas</span></a>
+    <div class="navlinks">
+      <a href="index.html">Explore the Science</a>
+      <a href="engineering.html#eng-3">Explore the Engineering</a>
+      <a href="barcarena.html">Barcarena &amp; Para</a>
+      <a class="cur" href="potiguar.html">Potiguar &amp; Acu</a>
+      <a href="https://github.com/prinny2/agua-brasil-aberto" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <h1>Potiguar Basin &amp; Acu Aquifer — 3D Reconstruction, Casing Audit &amp; Thermal Physics</h1>
+  <p class="sub">Spatially blocked cross-validation of 451 wells on a 22,232-point grid, casing documentation audit across 447 wells, 197 oil wells ceded for water in Rio Grande do Norte, and 15-km thermal gradient validation (A01).</p>
+
+  <div class="fig">
+    <img src="../figures/acu_cross_section_ns.svg" alt="Potiguar Basin real N-S geological cross-section of the Acu Aquifer">
+  </div>
+
+  <div class="fig">
+    <img src="../figures/acu-infographic-1400.webp" alt="Potiguar Basin Acu Aquifer top depth, preliminary thickness and 90% uncertainty interval">
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>1. What problem exists</h3><p>The Potiguar Basin (Rio Grande do Norte and Ceara) combines one of Brazil's densest onshore oil-well footprints (9,630 ANP wells) with the strategic Acu freshwater aquifer serving municipalities and agriculture across a semi-arid region. Knowing exactly where the aquifer top sits — and where old well documentation is missing — is essential for well integrity and water management.</p></div>
+    <div class="card"><h3>2. What public information was available</h3><p>ANP onshore well files (9,630 wells, 21,467 indexed files, 3,286 profiles, 4,819 water analysis rows), 5,441 SIAGAS water wells in RN (and 13,107 in CE), 451 extracted Acu top records, 447 wells with documented casing strings, and 45 corrected Potiguar bottom-hole temperatures (BHT).</p></div>
+    <div class="card"><h3>3. What I built to process &amp; validate it</h3><p>An automated OCR/extraction pipeline for formation tops, casing depths, and BHT readings, paired with a 22,232-point geostatistical grid (kriging/Gaussian process) evaluated strictly under <b>spatially blocked cross-validation</b> (hiding entire spatial blocks) and automated regression tests.</p></div>
+    <div class="card"><h3>4. What the results actually demonstrate</h3><p>Under spatially blocked cross-validation across 451 wells, top-of-Acu error is <b>24 m median within ~10 km</b> of a control well (95% CI 18-34 m), rising to <b>55-70 m at 15-30 km</b> and <b>~180 m beyond 30 km</b>; 90% prediction intervals cover <b>88.5% (399/451)</b> of wells. Only <b>67 of 447 wells</b> crossing the Acu top document casing below it. In RN, <b>197 former oil wells</b> are officially registered as ceded for water extraction, alongside <b>99</b> abandoned/injection wells within 1 km of SIAGAS freshwater.</p></div>
+    <div class="card"><h3>5. What remains uncertain</h3><p>Base depth and thickness remain preliminary: along the southern Apodi margin, base depth is overpredicted by ~84 m on 6 of 7 test wells; there are no validation wells beyond 30 km; structural fault offsets are not explicitly modeled. On thermal physics (A01), empirical curvature gives 5.3 C error vs. 6.3 C for a single 30.5 C/km gradient, but layer thermal conductivity and advection remain non-identifiable with current BHT logs.</p></div>
+    <div class="card"><h3>6. Why it matters to industry, researchers &amp; governments</h3><p>Onshore operators managing mature decommissioning portfolios, state water agencies (IGARN, COGERH), federal regulators (ANP, SGB), and researchers (UFRN) gain an auditable distance-dependent error curve instead of an overconfident smooth contour map — showing exactly where existing public data works and where new logging or fieldwork is required.</p></div>
+  </div>
+
+  <div class="fig">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+      <img src="../figures/acu-depth.webp" alt="Acu Aquifer top depth map">
+      <img src="../figures/a01_bht_temperatura_profundidade.png" alt="1,858 BHT readings across 14 basins">
+    </div>
+  </div>
+
+  <div class="limit">
+    <strong>EXPLICIT LIMIT:</strong> Only 67 of 447 wells showing documented casing below the Acu top is a <b>public documentation gap</b>, NOT evidence of contamination or failed cement. Prediction uncertainty grows rapidly beyond 10 km from control wells.
+  </div>
+</div>
+<div class="sticky-warn"><strong>SCIENTIFIC LIMIT:</strong> Top-of-Acu 24 m median error holds within ~10 km of control wells (spatial CV); base and thickness remain preliminary.</div>
+</body>
+</html>
