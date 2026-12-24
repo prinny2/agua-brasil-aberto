@@ -114,6 +114,7 @@ class AtlasHandler(http.server.SimpleHTTPRequestHandler):
                     ctype = resp.headers.get("Content-Type", "image/png")
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "public, max-age=86400")
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
@@ -129,8 +130,8 @@ class AtlasHandler(http.server.SimpleHTTPRequestHandler):
 def main() -> None:
     t = threading.Thread(target=check_public_feeds_loop, daemon=True)
     t.start()
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", PORT), AtlasHandler) as httpd:
+    http.server.ThreadingHTTPServer.allow_reuse_address = True
+    with http.server.ThreadingHTTPServer(("0.0.0.0", PORT), AtlasHandler) as httpd:
         print(f"Agua Brasil Aberto 24/7 listening on 0.0.0.0:{PORT} (root={ROOT}, azure_maps={bool(AZURE_MAPS_KEY)})")
         httpd.serve_forever()
 
