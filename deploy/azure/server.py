@@ -23,7 +23,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-ROOT = pathlib.Path(os.environ.get("PUBLIC_ATLAS_ROOT", pathlib.Path(__file__).resolve().parents[2]))
+_env_root = os.environ.get("PUBLIC_ATLAS_ROOT")
+ROOT = pathlib.Path(_env_root) if _env_root else pathlib.Path(__file__).resolve().parents[2]
 PORT = int(os.environ.get("PORT", "8080"))
 REFRESH_INTERVAL_HOURS = float(os.environ.get("PUBLIC_PING_HOURS", "6"))
 AZURE_MAPS_KEY = os.environ.get("AZURE_MAPS_KEY", "").strip()
