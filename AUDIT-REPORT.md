@@ -29,7 +29,7 @@
 | Vision OCR Candidate Audit | **729** candidates -> **377** accepted (**360** meq-proven) | Audited | **352** complex/no-meq candidates remain explicitly queued for human review. |
 | Cloud Storage Integrity | **74,201** files (**286.6 GB**) on Azure ZRS + **2,478** East US copy | Verified Hash | 100% SHA-256 readback verified; GPU VM quota remains 0 pending support ticket. |
 | ANP x SIAGAS Spatial Screening | **1,526** rows (**1,303** <=1km + **223** ceded) across **44** basins & **26** states | Estimated Screening | Proximity is triage only (~830 strict filter); NOT proof of contamination or hydraulic connection. |
-| Potiguar Acu 3D Model | **451** wells, **22,232** grid cells | Spatial Cross-Validation | **24 m** median top error within <=10 km (95% CI 18–34 m); 55–70 m at 15–30 km; ~180 m >30 km; 90% PI covers **88.5%** (399/451). Southern Apodi base weak. |
+| Potiguar Acu 3D Model | **451** wells, **22,232** grid cells | Spatial Cross-Validation | **24 m** median top error within <=10 km (95% CI 18–34 m); 55–70 m at 15–30 km (no validation wells >30 km); 90% PI covers **88.5%** (399/451). Southern Apodi base weak. |
 | Hydrochemistry Balance Audit | **485** pass 5% (**385** 6-ion measured); **234** <= 0.1% | Calculated / Flagged | Balance <=0.1% strongly signals Na calculated by difference; **114** formation-water records under geological review. |
 | GRACE / G3P Regional Water | **-36 +/- 16 km3** (Urucuia, 2002–2023) | Estimated Regional | ~300 km resolution; regional scale only, cannot validate 1 km local grids. |
 | Para & Barcarena Baseline | **3,313** Para wells (**76** Barcarena) | Observed Public Register | 51% of Barcarena wells (39/76) lack aquifer labels; Paragominas 2012 RIMAS station uninstalled. Proves monitoring gap only. |
