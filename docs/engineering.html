@@ -149,7 +149,7 @@
       <div class="slot"><b>2. Technical Challenges</b>Random train/test splits dramatically understate spatial map error due to clustered wells; edge zones like southern Apodi lack dense control; naive automated re-runs must never silently overwrite published grids.</div>
       <div class="slot"><b>3. Architecture</b>22,232-point 1 km interpolation grid evaluated by <b>15 km spatially blocked cross-validation</b>, decoupled from an automated retest stage that compares deltas against the published baseline without overwriting it.</div>
       <div class="slot"><b>4. Implementation</b>Implemented distance-stratified error tracking (&lt;=10 km vs 15–30 km vs &gt;30 km), calibrated 90% prediction intervals, casing-vs-top intersection audit (67/447 below top), and leakage guards.</div>
-      <div class="slot"><b>5. Validation</b>451-well spatial CV: 24 m median error within 10 km (95% CI 18–34 m), 55–70 m at 15–30 km, ~180 m beyond 30 km; 90% intervals cover 88.5% (399/451). Retest reproduced within 3.5 m max delta.</div>
+      <div class="slot"><b>5. Validation</b>451-well spatial CV: 24 m median error within 10 km (95% CI 18–34 m), 55–70 m at 15–30 km (no validation wells beyond 30 km); 90% intervals cover 88.5% (399/451). Retest reproduced within 3.5 m max delta.</div>
       <div class="slot lim"><b>6. Limitations</b>Southern Apodi margin overpredicts base depth by ~84 m on 6/7 test wells; zero validation wells beyond 30 km; structural fault throws are not explicitly modeled.</div>
       <div class="slot contrib"><b>7. My Technical Contributions</b>Replaced random CV with spatially blocked CV, enforced distance-error curves and interval coverage honesty (88.5% vs claimed 90%), and authored anti-leakage tests.</div>
     </div>

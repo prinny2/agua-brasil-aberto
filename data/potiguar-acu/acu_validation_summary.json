@@ -8,10 +8,10 @@
     34
   ],
   "median_error_15_to_30km_m": "55-70",
-  "median_error_beyond_30km_m": 180,
   "interval_90pct_observed_coverage_pct": 88.5,
   "interval_90pct_covered_wells": "399/451",
   "documented_casing_wells_audited": 447,
   "documented_casing_below_acu_top": 67,
-  "known_weak_zones": "Southern Apodi margin (base overpredicted ~84 m on 6 of 7 test wells); no validation wells beyond 30 km; fault offsets not explicitly modeled."
+  "known_weak_zones": "Southern Apodi margin (base overpredicted ~84 m on 6 of 7 test wells); no validation wells beyond 30 km; fault offsets not explicitly modeled.",
+  "beyond_30km_status": "unvalidated (no validation wells beyond 30 km)"
 }

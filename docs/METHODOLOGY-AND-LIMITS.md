@@ -23,7 +23,7 @@ Every number in this repository separates **Observed**, **Extracted**, **Calcula
    - Only **114** formation-water records currently remain as candidates under ongoing geological review.
 
 3. **Potiguar Acu 3D model uncertainty:**
-   - Spatially blocked cross-validation across 451 wells yields a **24 m median error** within **<= 10 km** of a control well (95% CI 18-34 m), rising to **55-70 m** at 15-30 km and **~180 m** beyond 30 km (22,232 grid points). The 90% prediction intervals cover **88.5% (399/451)** of wells.
+   - Spatially blocked cross-validation across 451 wells yields a **24 m median error** within **<= 10 km** of a control well (95% CI 18-34 m), rising to **55-70 m** at 15-30 km (unvalidated beyond 30 km) (22,232 grid points). The 90% prediction intervals cover **88.5% (399/451)** of wells.
    - Known weak areas are reported openly: on the southern Apodi margin, base depth is overpredicted by ~84 m on 6 of 7 test wells; there are no validation wells beyond 30 km; structural fault offsets are not explicitly modeled.
 
 4. **Multi-basin thermal identifiability (A01):**
