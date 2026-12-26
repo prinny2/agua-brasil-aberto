@@ -422,7 +422,8 @@ const layerCtrl = L.control.layers(baseLayers, null, { position: 'topright' }).a
 
 // When hosted on Azure Container Apps with AZURE_MAPS_KEY configured server-side,
 // upgrade automatically to proxied Azure Maps Dark / Satellite / Road tiles.
-if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io')) {
+if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io') &&
+    !/(^|\.)resonanza\.com\.br$/i.test(location.hostname)) {
   fetch('/api/status').then(r => r.ok ? r.json() : null).then(st => {
     if (!st || !st.azure_maps_enabled) return;
     const azDark = L.tileLayer('/api/tiles/azure/dark/{z}/{x}/{y}.png', {
