@@ -99,6 +99,14 @@
     padding: 9px 20px; font-size: 12.6px; color: var(--text); text-align: center;
   }
   .sticky-warn strong { color: var(--gold); }
+  @media screen and (max-width: 800px), screen and (max-height: 500px) {
+    .sticky-warn {
+      position: static; margin: 14px 0; padding: 12px 14px; text-align: left;
+      border: 1px solid var(--gold); border-left-width: 4px;
+    }
+    .wrap { padding-bottom: 24px; }
+    footer { overflow-wrap: anywhere; }
+  }
   a { color: var(--emerald); }
   footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #082018; color: #eef5f0; border: 1px solid #173f30; }
@@ -133,12 +141,16 @@
       <span class="badge gold" data-en="Audited Stages Separated · Proprietary Engine Kept Private" data-pt="Estágios Separados · Motor Proprietário Mantido Privado">Audited Stages Separated · Proprietary Engine Kept Private</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-      <a class="btn" style="background:var(--emerald);color:#04140f;" href="#real-map" data-en="Explore the Science (Interactive Map &amp; 9 Studies)" data-pt="Explorar a Ciência (Mapa &amp; 9 Estudos)">Explore the Science (Interactive Map &amp; 9 Studies)</a>
+      <a class="btn" style="background:var(--emerald);color:#04140f;" href="#field-map" data-en="Explore the Science (Interactive Map &amp; 9 Studies)" data-pt="Explorar a Ciência (Mapa &amp; 9 Estudos)">Explore the Science (Interactive Map &amp; 9 Studies)</a>
       <a class="btn" style="border-color:var(--sky);color:var(--sky);" href="engineering.html" data-en="Explore the Engineering (Architecture &amp; 9 Case Studies) &rarr;" data-pt="Explorar a Engenharia (Arquitetura &amp; 9 Casos) &rarr;">Explore the Engineering (Architecture &amp; 9 Case Studies) &rarr;</a>
     </div>
   </header>
 
-  <h2 data-en="Interactive Field-Investigation Map (Clustered + Radius Search)" data-pt="Mapa Interativo de Investigação (Agrupado + Busca por Raio)">Interactive Field-Investigation Map (Clustered + Radius Search)</h2>
+  <h2 id="field-map" data-en="Interactive Field-Investigation Map (Clustered + Radius Search)" data-pt="Mapa Interativo de Investigação (Agrupado + Busca por Raio)">Interactive Field-Investigation Map (Clustered + Radius Search)</h2>
+  <div class="sticky-warn" role="note" aria-labelledby="scientific-limit">
+    <strong id="scientific-limit" data-en="SCIENTIFIC LIMIT:" data-pt="LIMITE CIENTÍFICO:">SCIENTIFIC LIMIT:</strong>
+    <span data-en=" Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling." data-pt=" Proximidade espacial (&lt;= 1 km) é indicador de triagem, NÃO evidência de contaminação nem ligação hidráulica. Confirmar risco exige revestimento, cimento, profundidade e coleta direta de água."> Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling.</span>
+  </div>
   <div class="map-shell">
     <div class="toolbar">
       <span style="font-size:12.5px;color:var(--muted);" data-en="Case-study shortcuts:" data-pt="Atalhos regionais:">Case-study shortcuts:</span>
@@ -365,15 +377,10 @@
     <a href="../data/national/oil_wells_near_freshwater_1km.csv">oil_wells_near_freshwater_1km.csv (1,526)</a> ·
     <a href="../data/regional/barcarena_public_siagas_wells.csv">barcarena_public_siagas_wells.csv (76)</a> ·
     <a href="../data/regional/para_municipalities_siagas.csv">para_municipalities_siagas.csv (131)</a> ·
-    <a href="references.md">References &amp; Dataset Versions</a> ·
-    <a href="../PUBLIC-VS-PRIVATE-MANIFEST.md">Public vs. Private Manifest</a> ·
-    <a href="../AUDIT-REPORT.md">Audit Report</a>
+    <a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/docs/references.md">References &amp; Dataset Versions</a> ·
+    <a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/PUBLIC-VS-PRIVATE-MANIFEST.md">Public vs. Private Manifest</a> ·
+    <a href="https://github.com/prinny2/agua-brasil-aberto/blob/main/AUDIT-REPORT.md">Audit Report</a>
   </footer>
-</div>
-
-<div class="sticky-warn">
-  <strong data-en="SCIENTIFIC LIMIT:" data-pt="LIMITE CIENTÍFICO:">SCIENTIFIC LIMIT:</strong>
-  <span data-en=" Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling." data-pt=" Proximidade espacial (&lt;= 1 km) é indicador de triagem, NÃO evidência de contaminação nem ligação hidráulica. Confirmar risco exige revestimento, cimento, profundidade e coleta direta de água."> Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling.</span>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -415,26 +422,28 @@ const layerCtrl = L.control.layers(baseLayers, null, { position: 'topright' }).a
 
 // When hosted on Azure Container Apps with AZURE_MAPS_KEY configured server-side,
 // upgrade automatically to proxied Azure Maps Dark / Satellite / Road tiles.
-fetch('/api/status').then(r => r.ok ? r.json() : null).then(st => {
-  if (!st || !st.azure_maps_enabled) return;
-  const azDark = L.tileLayer('/api/tiles/azure/dark/{z}/{x}/{y}.png', {
-    attribution: '&copy; Azure Maps (Microsoft) | Public Sources: ANP, SGB/SIAGAS, SGB/RIMAS, NASA/GFZ GRACE',
-    maxZoom: 19
-  });
-  const azSat = L.tileLayer('/api/tiles/azure/satellite/{z}/{x}/{y}.png', {
-    attribution: '&copy; Azure Maps Imagery (Microsoft) | ANP, SGB/SIAGAS, GRACE',
-    maxZoom: 19
-  });
-  const azRoad = L.tileLayer('/api/tiles/azure/road/{z}/{x}/{y}.png', {
-    attribution: '&copy; Azure Maps (Microsoft) | ANP, SGB/SIAGAS, GRACE',
-    maxZoom: 19
-  });
-  layerCtrl.addBaseLayer(azDark, 'Azure Maps Dark');
-  layerCtrl.addBaseLayer(azSat, 'Azure Maps Satellite');
-  layerCtrl.addBaseLayer(azRoad, 'Azure Maps Road');
-  map.removeLayer(darkBase);
-  azDark.addTo(map);
-}).catch(() => {});
+if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io')) {
+  fetch('/api/status').then(r => r.ok ? r.json() : null).then(st => {
+    if (!st || !st.azure_maps_enabled) return;
+    const azDark = L.tileLayer('/api/tiles/azure/dark/{z}/{x}/{y}.png', {
+      attribution: '&copy; Azure Maps (Microsoft) | Public Sources: ANP, SGB/SIAGAS, SGB/RIMAS, NASA/GFZ GRACE',
+      maxZoom: 19
+    });
+    const azSat = L.tileLayer('/api/tiles/azure/satellite/{z}/{x}/{y}.png', {
+      attribution: '&copy; Azure Maps Imagery (Microsoft) | ANP, SGB/SIAGAS, GRACE',
+      maxZoom: 19
+    });
+    const azRoad = L.tileLayer('/api/tiles/azure/road/{z}/{x}/{y}.png', {
+      attribution: '&copy; Azure Maps (Microsoft) | ANP, SGB/SIAGAS, GRACE',
+      maxZoom: 19
+    });
+    layerCtrl.addBaseLayer(azDark, 'Azure Maps Dark');
+    layerCtrl.addBaseLayer(azSat, 'Azure Maps Satellite');
+    layerCtrl.addBaseLayer(azRoad, 'Azure Maps Road');
+    map.removeLayer(darkBase);
+    azDark.addTo(map);
+  }).catch(() => {});
+}
 
 let clusterGroup = L.markerClusterGroup({ chunkedLoading: true, maxClusterRadius: 42 });
 let regionalGroup = L.layerGroup();
